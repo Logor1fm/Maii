@@ -1,0 +1,1689 @@
+```html
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Астықты қайта өңдеу және май алу технологиясы | Тест Платформасы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js дыбыстық эффектілер үшін -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#D97706',
+                            amber: '#F59E0B',
+                            light: '#FEF3C7',
+                            deep: '#0F172A',
+                            emerald: '#059669',
+                            slate: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #fef9c3 0%, #f8fafc 45%, #ecfdf5 100%);
+            min-height: 100vh;
+            color: #0f172a;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(217, 119, 6, 0.15);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Жоғарғы навигациялық панель -->
+    <header class="sticky top-0 z-40 glass-card border-b border-amber-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-emerald-600 flex items-center justify-center text-white shadow-md">
+                    <!-- Бидай және май тамшысы белгішесі -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-2.5 3-4 6-4 9s1.5 5 4 7m0-16c2.5 3 4 6 4 9s-1.5 5-4 7m-4-7H4m16 0h-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-tight">AgroTech <span class="text-amber-600">Quiz</span></h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium hidden sm:block">Астықты терең өңдеу және май алу технологиясы</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Дыбысты қосу/өшіру -->
+                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-700 transition" title="Дыбысты қосу/өшіру">
+                    <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="soundOffIcon" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+
+                <!-- Сұрақтар базасы батырмасы -->
+                <button onclick="openDatabaseView()" class="px-3 py-2 sm:px-4 sm:py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs sm:text-sm border border-emerald-200 flex items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                    <span>200 Сұрақ базасы</span>
+                </button>
+
+                <!-- Басты бетке оралу -->
+                <button id="homeNavBtn" onclick="confirmExitToHome()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm transition">
+                    Басты бет
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Негізгі контейнер -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. БАСТЫ БЕТ (DASHBOARD) -->
+        <section id="homeView" class="space-y-8">
+            <!-- Басты баннер және Режим таңдау -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-200/70 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-emerald-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                            Толық 200 сұрақтық база • 4 бөлім
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                            Астықты қайта өңдеудің арнайы технологиялары мен май алу тәсілдері
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            Емтиханға тиімді дайындалыңыз! Барлық 200 бірегей сұрақ 50 сұрақтан 4 нұсқаға бөлінген. Әр тестілеуде жауап нұсқалары кездейсоқ араластырылады.
+                        </p>
+                    </div>
+
+                    <!-- Режим таңдау ауыстырғышы -->
+                    <div class="bg-slate-100/90 p-2 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row gap-2 shrink-0">
+                        <button id="modePracticeBtn" onclick="setMode('practice')" class="px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow-sm bg-white text-emerald-700 border border-emerald-200">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div class="text-left">
+                                <div>Жаттығу режимі</div>
+                                <div class="text-[11px] font-normal text-slate-500">Жауапты бірден көрсетеді</div>
+                            </div>
+                        </button>
+                        <button id="modeExamBtn" onclick="setMode('exam')" class="px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition text-slate-600 hover:text-slate-900">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div class="text-left">
+                                <div>Емтихан режимі</div>
+                                <div class="text-[11px] font-normal text-slate-500">Уақыт шектеулі, нәтиже соңында</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Жалпы Статистика Жолағы -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-200/70">
+                    <div class="bg-white/70 rounded-2xl p-4 border border-slate-100">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Жалпы сұрақтар</div>
+                        <div class="text-2xl font-extrabold text-slate-900 mt-1">200 <span class="text-xs font-medium text-emerald-600">бірегей</span></div>
+                    </div>
+                    <div class="bg-white/70 rounded-2xl p-4 border border-slate-100">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Тапсырылған тест</div>
+                        <div id="statTestsTaken" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+                    </div>
+                    <div class="bg-white/70 rounded-2xl p-4 border border-slate-100">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Орташа нәтиже</div>
+                        <div id="statAvgScore" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
+                    </div>
+                    <div class="bg-white/70 rounded-2xl p-4 border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-slate-500 uppercase">Қателер қоры</div>
+                            <div id="statMistakesCount" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+                        </div>
+                        <button id="startMistakesBtn" onclick="startMistakesQuiz()" disabled class="px-3 py-2 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 disabled:opacity-40 disabled:pointer-events-none font-bold text-xs transition">
+                            Қайталау
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 50 СҰРАҚТАН 4 БӨЛІМ КАРТОЧКАЛАРЫ -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-amber-500"></span>
+                        50 сұрақтан бөлінген негізгі нұсқалар
+                    </h3>
+                    <button onclick="resetAllStats()" class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition">
+                        Прогресті тазарту
+                    </button>
+                </div>
+
+                <div id="sectionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- JS арқылы 4 бөлім карточкасы генерацияланады -->
+                </div>
+            </div>
+
+            <!-- Қосымша арнайы тест режимдері -->
+            <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2 mb-4">
+                    <span class="w-2 h-6 rounded-full bg-emerald-600"></span>
+                    Арнайы жаттығу және марафон режимдері
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Кездейсоқ 50 сұрақ -->
+                    <div class="glass-card rounded-2xl p-5 border border-amber-200/60 flex flex-col justify-between hover:border-amber-400 transition">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Кездейсоқ 50 сұрақ (Микс)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Барлық 200 сұрақтың ішінен кездейсоқ іріктелген 50 сұрақтан тұратын нағыз емтихан симуляциясы.</p>
+                        </div>
+                        <button onclick="startQuiz('random50')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition">
+                            Микс тестін бастау
+                        </button>
+                    </div>
+
+                    <!-- Барлық 200 сұрақ Марафон -->
+                    <div class="glass-card rounded-2xl p-5 border border-emerald-200/60 flex flex-col justify-between hover:border-emerald-400 transition">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Толық Марафон (200 сұрақ)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Барлық 200 сұрақты басынан аяғына дейін үздіксіз тапсырып, біліміңізді 100% тексеріңіз.</p>
+                        </div>
+                        <button onclick="startQuiz('marathon200')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                            Марафонды бастау
+                        </button>
+                    </div>
+
+                    <!-- Қатемен жұмыс -->
+                    <div class="glass-card rounded-2xl p-5 border border-rose-200/60 flex flex-col justify-between hover:border-rose-400 transition">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold mb-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-base">Қатемен жұмыс (<span id="cardMistakesCount">0</span> сұрақ)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Бұрынғы тесттерде қате жауап берілген сұрақтар жинағы. Дұрыс жауап бергенде тізімнен өшеді.</p>
+                        </div>
+                        <button id="cardMistakesBtn" onclick="startMistakesQuiz()" disabled class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-sm shadow-sm transition">
+                            Қателерді пысықтау
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ТЕСТ ӨТУ БЕТІ (QUIZ RUNNER) -->
+        <section id="quizView" class="hidden space-y-5">
+            <!-- Жоғарғы басқару тақтасы (Таймер, Прогресс, 50/50, Аяқтау) -->
+            <div class="glass-card rounded-2xl p-4 border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="quizBadge" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm">
+                        1-Бөлім (1–50)
+                    </span>
+                    <span id="quizModeIndicator" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">
+                        Жаттығу
+                    </span>
+                </div>
+
+                <!-- Таймер -->
+                <div class="flex items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-xl font-mono text-sm font-bold shadow-inner">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="timerDisplay">00:00</span>
+                    <button id="pauseTimerBtn" onclick="togglePause()" class="ml-1 text-xs bg-slate-700 hover:bg-slate-600 px-2 py-0.5 rounded text-amber-300" title="Пауза">
+                        Пауза
+                    </button>
+                </div>
+
+                <!-- Көмекші құралдар және Аяқтау -->
+                <div class="flex items-center gap-2">
+                    <button id="fiftyFiftyBtn" onclick="useFiftyFifty()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition" title="Екі қате жауапты алып тастау">
+                        <span>50/50</span>
+                        <span id="fiftyFiftyCount" class="px-1.5 py-0.5 rounded-md bg-indigo-600 text-white text-[11px]">3</span>
+                    </button>
+                    <button onclick="openFinishModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                        Тестіні аяқтау
+                    </button>
+                </div>
+            </div>
+
+            <!-- Прогресс жолағы -->
+            <div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+                <div id="quizProgressBar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 2%"></div>
+            </div>
+
+            <!-- Негізгі жұмыс аймағы: Сол жақта Сұрақ, Оң жақта Навигатор -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Сұрақ карточкасы (8 баған) -->
+                <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 relative">
+                    <!-- Пауза пердесі -->
+                    <div id="pauseOverlay" class="hidden absolute inset-0 z-20 bg-white/95 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Тест уақытша тоқтатылды</h3>
+                        <p class="text-sm text-slate-500 mt-1 mb-5">Дайын болған кезде жалғастыру батырмасын басыңыз</p>
+                        <button onclick="togglePause()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-md transition">
+                            Тестіні жалғастыру
+                        </button>
+                    </div>
+
+                    <!-- Сұрақ тақырыбы мен Белгілеу (Bookmark) -->
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-amber-600">Сұрақ <span id="currentQNumber">1</span> / <span id="totalQNumber">50</span></span>
+                            <span id="originalQIdBadge" class="text-xs font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">База №1</span>
+                        </div>
+                        <button id="bookmarkBtn" onclick="toggleBookmark()" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-600 text-xs font-bold flex items-center gap-1.5 transition">
+                            <svg id="bookmarkIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                            </svg>
+                            <span id="bookmarkText">Кейінге қалдыру</span>
+                        </button>
+                    </div>
+
+                    <!-- Сұрақ мәтіні -->
+                    <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                        Сұрақ жүктелуде...
+                    </h2>
+
+                    <!-- Жауап нұсқалары (A, B, C, D) -->
+                    <div id="optionsContainer" class="space-y-3">
+                        <!-- JS арқылы 4 нұсқа генерацияланады -->
+                    </div>
+
+                    <!-- Жаттығу режиміндегі жедел түсіндірме хабарлама -->
+                    <div id="instantFeedbackBox" class="hidden mt-5 p-4 rounded-2xl border text-sm font-semibold flex items-center gap-3">
+                        <!-- JS арқылы толтырылады -->
+                    </div>
+
+                    <!-- Алдыңғы / Келесі батырмалары -->
+                    <div class="flex items-center justify-between mt-8 pt-5 border-t border-slate-200/70">
+                        <button id="prevQBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 font-bold text-sm flex items-center gap-2 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                            Алдыңғы
+                        </button>
+
+                        <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400">
+                            <kbd class="px-2 py-1 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">1-4</kbd> таңдау
+                            <span class="mx-1">•</span>
+                            <kbd class="px-2 py-1 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">← →</kbd> ауысу
+                        </div>
+
+                        <button id="nextQBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center gap-2 transition">
+                            <span id="nextQBtnText">Келесі</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Оң жақ панель: Сұрақтар Навигаторы (4 баған) -->
+                <div class="lg:col-span-4 glass-card rounded-3xl p-5 border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-extrabold text-slate-900 text-sm">Сұрақтар картасы</h3>
+                        <span id="answeredCounterText" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">0 / 50</span>
+                    </div>
+
+                    <!-- Түстер түсіндірмесі -->
+                    <div class="flex flex-wrap gap-2 text-[11px] text-slate-500 mb-3 pb-3 border-b border-slate-100">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span> Бос</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Дұрыс / Белгіленді</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Қате</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Кейінге қалды</span>
+                    </div>
+
+                    <!-- Ұяшықтар торы -->
+                    <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- JS арқылы генерацияланады -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. НӘТИЖЕЛЕР БЕТІ (RESULTS VIEW) -->
+        <section id="resultsView" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 text-center relative overflow-hidden">
+                <div id="resultGradeBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3">
+                    Өте жақсы!
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Тест нәтижесі</h2>
+                <p id="resultSubtitle" class="text-slate-600 text-sm mb-6">1-Бөлім (1–50 сұрақтар)</p>
+
+                <!-- Негізгі көрсеткіштер -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mb-8">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Дұрыс жауап</div>
+                        <div id="resCorrectCount" class="text-3xl font-black text-emerald-600 mt-1">0 / 50</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Пайыздық көрсеткіш</div>
+                        <div id="resPercentage" class="text-3xl font-black text-amber-600 mt-1">0%</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Қате жауап</div>
+                        <div id="resWrongCount" class="text-3xl font-black text-rose-600 mt-1">0</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                        <div class="text-xs font-bold text-slate-400 uppercase">Жұмсалған уақыт</div>
+                        <div id="resTimeTaken" class="text-3xl font-black text-slate-800 mt-1">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Әрекет батырмалары -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="retryCurrentQuiz()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition">
+                        Қайта тапсыру
+                    </button>
+                    <button id="retryMistakesFromResultBtn" onclick="startMistakesQuiz()" class="hidden px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+                        Қателермен жұмыс жасау
+                    </button>
+                    <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition">
+                        Басты бетке оралу
+                    </button>
+                </div>
+            </div>
+
+            <!-- Жауаптарды егжей-тегжейлі талдау -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Сұрақтарға егжей-тегжейлі талдау</h3>
+                    <div class="flex items-center gap-2">
+                        <button id="filterAllReviewBtn" onclick="renderReviewList('all')" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs transition">
+                            Барлығы
+                        </button>
+                        <button id="filterWrongReviewBtn" onclick="renderReviewList('wrong')" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs transition">
+                            Тек қателер
+                        </button>
+                        <button id="filterCorrectReviewBtn" onclick="renderReviewList('correct')" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs transition">
+                            Тек дұрыстар
+                        </button>
+                    </div>
+                </div>
+
+                <div id="reviewListContainer" class="space-y-4">
+                    <!-- JS арқылы талдау тізімі шығады -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. БАРЛЫҚ 200 СҰРАҚ БАЗАСЫ (DATABASE / STUDY VIEW) -->
+        <section id="databaseView" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Барлық 200 сұрақ және дұрыс жауаптар базасы</h2>
+                        <p class="text-sm text-slate-500 mt-1">Кез келген сұрақты кілт сөз бойынша іздеп, дайындалыңыз</p>
+                    </div>
+                    <button onclick="goHome()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm self-start md:self-auto">
+                        ← Басты бетке
+                    </button>
+                </div>
+
+                <!-- Іздеу және Бөлім сүзгісі -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6">
+                    <div class="md:col-span-8 relative">
+                        <input type="text" id="dbSearchInput" oninput="filterDatabase()" placeholder="Сұрақ немесе жауап мәтіні бойынша іздеу (мысалы: экстракция, глютен, липаза)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <div class="md:col-span-4">
+                        <select id="dbSectionFilter" onchange="filterDatabase()" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-amber-500 outline-none text-sm font-semibold text-slate-700">
+                            <option value="all">Барлық бөлімдер (1–200)</option>
+                            <option value="1">1-Бөлім (1–50 сұрақ)</option>
+                            <option value="2">2-Бөлім (51–100 сұрақ)</option>
+                            <option value="3">3-Бөлім (101–150 сұрақ)</option>
+                            <option value="4">4-Бөлім (151–200 сұрақ)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="dbCountIndicator" class="text-xs font-bold text-slate-500 mb-4">Көрсетілгені: 200 сұрақ</div>
+
+                <div id="databaseListContainer" class="space-y-4 max-h-[65vh] overflow-y-auto pr-2">
+                    <!-- JS арқылы 200 сұрақ тізімі -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Арнайы Модальды терезе (alert() және confirm() орнына) -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 mb-2">Растау</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 mb-6">Әрекетті растайсыз ба?</p>
+            <div class="flex items-center justify-end gap-3">
+                <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    Бас тарту
+                </button>
+                <button id="modalConfirmBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                    Иә, растаймын
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 1. БАРЛЫҚ 200 БІРЕГЕЙ СҰРАҚ БАЗАСЫ (Әр сұрақтың 0-ші индексі — ДҰРЫС ЖАУАП)
+        // ============================================================================
+        const RAW_QUESTIONS = [
+            // --- 1-БӨЛІМ: 1–50 СҰРАҚТАР ---
+            { id: 1, q: "Астықты терең қайта өңдеудің негізгі мақсаты қандай?", opts: ["Шикізаттан барынша көп құнды өнім алу", "Тек қалдық мөлшерін көбейту", "Астықты тек сақтау", "Тек ылғалдылығын арттыру"] },
+            { id: 2, q: "Астықты қайта өңдеу кезінде негізгі шикізат ретінде не пайдаланылады?", opts: ["Дәнді дақылдар", "Металл ұнтағы", "Минералды тыңайтқыш", "Мұнай өнімдері"] },
+            { id: 3, q: "Астықтың эндоспермасы дегеніміз не?", opts: ["Дәннің қоректік заттарға бай негізгі бөлігі", "Дәннің сыртқы қабығы ғана", "Тек ұрық бөлігі", "Минералды қоспа"] },
+            { id: 4, q: "Астық ұрығының технологиялық маңызы қандай?", opts: ["Оның құрамында май, ақуыз, витаминдер көп", "Оның құрамында тек су болады", "Ол тек минералдардан тұрады", "Оның құрамында қоректік заттар болмайды"] },
+            { id: 5, q: "Астық кебегінің негізгі құрамдас бөліктерінің бірі қандай?", opts: ["Тағамдық талшық", "Таза крахмал ғана", "Ас тұзы", "Су ғана"] },
+            { id: 6, q: "Астықты тазалаудың негізгі мақсаты қандай?", opts: ["Қоспаларды бөліп алып, шикізат сапасын жақсарту", "Дәннің барлық қоректік заттарын жою", "Ылғалдылықты міндетті түрде арттыру", "Майдың толық тотығуын қамтамасыз ету"] },
+            { id: 7, q: "Астықты сұрыптау қандай белгі бойынша жүргізілуі мүмкін?", opts: ["Өлшемі, пішіні және аэродинамикалық қасиеті бойынша", "Тек түсі бойынша", "Тек иісі бойынша", "Тек температурасы бойынша"] },
+            { id: 8, q: "Дәнді ұнтақтаудың негізгі мақсаты қандай?", opts: ["Дән құрылымын бұзып, қажетті фракцияларды алу", "Дәнді сақтау мерзімін қысқарту", "Ылғалды толық жою", "Дәнді тек қыздыру"] },
+            { id: 9, q: "Крахмалдың негізгі қасиеті қандай?", opts: ["Ол өсімдікке тән полисахарид болып табылады", "Ол тек майдан тұрады", "Ол минералды тұз болып табылады", "Ол тек ақуыздан тұрады"] },
+            { id: 10, q: "Глютен негізінен қандай заттардан түзіледі?", opts: ["Ақуыздардан", "Майлардан", "Минералдардан", "Судан"] },
+            { id: 11, q: "Астықтан ақуыз концентратын алудың негізгі мақсаты қандай?", opts: ["Ақуыз мөлшері жоғары өнім алу", "Крахмалдың барлығын жою", "Ылғалдылықты көбейту", "Қалдықтарды көбейту"] },
+            { id: 12, q: "Астықтан тағамдық талшық алудың негізгі шикізаты қандай?", opts: ["Кебек және дәннің қабықты бөліктері", "Тек минералды қоспалар", "Тек су", "Металл бөлшектері"] },
+            { id: 13, q: "Тағамдық талшықтың адам ағзасындағы негізгі рөлі қандай?", opts: ["Ас қорыту жүйесінің қалыпты жұмысын қолдау", "Ағзаға улы заттарды көбейту", "Майдың толық ыдырауын тоқтату", "Суды ағзадан толық шығару"] },
+            { id: 14, q: "Астықты экструзиялық өңдеудің ерекшелігі қандай?", opts: ["Жоғары температура, қысым және механикалық әсердің үйлесуі", "Тек төмен температурада сақтау", "Тек сумен жуу", "Өнімді мұздату"] },
+            { id: 15, q: "Экструзия кезінде крахмалға қандай өзгеріс тән?", opts: ["Крахмалдың желімденуі және құрылымының өзгеруі", "Крахмалдың толық металдануы", "Крахмалдың тұзға айналуы", "Крахмалдың толық жоғалуы"] },
+            { id: 16, q: "Ферменттік өңдеудің негізгі мақсаты қандай?", opts: ["Белгілі компоненттерді ферменттер арқылы түрлендіру", "Өнімді тек механикалық ұнтақтау", "Барлық ақуызды жою", "Өнімді мұздату"] },
+            { id: 17, q: "Амилаза ферменттері қандай затқа әсер етеді?", opts: ["Крахмалға", "Майға ғана", "Минералдарға", "Ас тұзына"] },
+            { id: 18, q: "Протеаза ферменттері неге әсер етеді?", opts: ["Ақуыздарға", "Крахмалға ғана", "Минералдарға", "Су молекулаларына"] },
+            { id: 19, q: "Липаза ферменттерінің негізгі субстраты қандай?", opts: ["Майлар", "Крахмал", "Ақуыз", "Минералды тұздар"] },
+            { id: 20, q: "Астықты гидротермиялық өңдеудің мақсаты қандай?", opts: ["Дәннің технологиялық қасиеттерін өзгерту және өңдеуге дайындау", "Дәнді толық жою", "Майды толық тотықтыру", "Қалдықтарды көбейту"] },
+            { id: 21, q: "Астықты ылғалдандыру не үшін жүргізіледі?", opts: ["Дәннің қабықшасы мен эндоспермасының қасиеттерін реттеу үшін", "Барлық қоректік заттарды жою үшін", "Дәнді міндетті түрде мұздату үшін", "Майдың толық ыдырауы үшін"] },
+            { id: 22, q: "Астық өнімдерін кептірудің негізгі мақсаты қандай?", opts: ["Артық ылғалды азайтып, өнімнің тұрақтылығын арттыру", "Ылғалдылықты шексіз көбейту", "Өнімді толық еріту", "Ақуызды жою"] },
+            { id: 23, q: "Кептіру процесінде негізгі жылу тасымалдаушы не болуы мүмкін?", opts: ["Қыздырылған ауа", "Металл ұнтағы", "Ас тұзы", "Құрғақ мұз ғана"] },
+            { id: 24, q: "Астықты терең өңдеуде мембраналық технологияның мақсаты қандай?", opts: ["Ерітінді компоненттерін селективті бөлу және концентрлеу", "Дәнді тек ұнтақтау", "Өнімді мұздату", "Қоспаларды әдейі көбейту"] },
+            { id: 25, q: "Мембраналық сүзудің негізгі артықшылығы қандай?", opts: ["Компоненттерді салыстырмалы жұмсақ жағдайда бөлу мүмкіндігі", "Өнімді міндетті түрде жағу", "Барлық компоненттерді жою", "Тек механикалық ұнтақтау"] },
+            { id: 26, q: "Астықты қайта өңдеуде биотехнологияның рөлі қандай?", opts: ["Құнды компоненттерді алу және олардың қасиеттерін өзгерту", "Тек сақтау қоймасын салу", "Металл өндіру", "Өнімді тек кептіру"] },
+            { id: 27, q: "Ферментация дегеніміз не?", opts: ["Микроорганизмдер немесе ферменттер қатысатын биохимиялық процесс", "Тек механикалық ұнтақтау", "Тек мұздату", "Тек сүзу"] },
+            { id: 28, q: "Ашытқылардың технологиядағы негізгі қызметі қандай?", opts: ["Қанттарды спирт және көмірқышқыл газына айналдыру", "Майды минералға айналдыру", "Крахмалды металға айналдыру", "Ақуызды тұзға айналдыру"] },
+            { id: 29, q: "Астықтан этанол өндіруде негізгі көмірсу көзі қандай?", opts: ["Крахмал", "Минералды тұз", "Май қышқылы", "Су"] },
+            { id: 30, q: "Крахмалдан этанол алу алдында қандай процесс қажет?", opts: ["Крахмалды ашытылатын қанттарға дейін гидролиздеу", "Крахмалды мұздату", "Крахмалды минералдандыру", "Крахмалды толық жағу"] },
+            { id: 31, q: "Астықты терең өңдеуде қосымша өнім ретінде не алынуы мүмкін?", opts: ["Кебек, ұрық, ақуыз өнімдері және тағамдық талшық", "Тек металл", "Тек су", "Тек тұз"] },
+            { id: 32, q: "Кебек құрамында қандай компонент маңызды?", opts: ["Тағамдық талшық", "Таза сахароза ғана", "Металл", "Мұнай"] },
+            { id: 33, q: "Дән ұрығынан қандай құнды өнім алуға болады?", opts: ["Өсімдік майы", "Металл", "Ас тұзы", "Минералды тыңайтқыш"] },
+            { id: 34, q: "Өсімдік майының негізгі құрамдас бөлігі қандай?", opts: ["Триацилглицеролдар", "Тек су", "Крахмал", "Целлюлоза"] },
+            { id: 35, q: "Майлы шикізатты өңдеудің негізгі мақсаты қандай?", opts: ["Майды бөліп алып, сапалы тауарлық өнім алу", "Майды толық жою", "Шикізатты тек кептіру", "Қалдықты көбейту"] },
+            { id: 36, q: "Май алудың негізгі өндірістік тәсілдері қандай?", opts: ["Престеу және экстракциялау", "Мұздату және еріту ғана", "Ұнтақтау және бояу ғана", "Сүзу және тұздау ғана"] },
+            { id: 37, q: "Престеу әдісінің мәні неде?", opts: ["Майлы шикізатқа механикалық қысым түсіріп, майды бөлу", "Майды сумен толық еріту", "Майды жағу", "Майды мұздату"] },
+            { id: 38, q: "Экстракция әдісінің мәні неде?", opts: ["Еріткіш көмегімен майды шикізаттан бөліп алу", "Майды тек механикалық ұнтақтау", "Майды толық жағу", "Майды сумен мұздату"] },
+            { id: 39, q: "Май өндірісінде еріткіш ретінде қандай зат кең қолданылған?", opts: ["Гексан", "Ас тұзы", "Крахмал", "Су буы ғана"] },
+            { id: 40, q: "Майлы шикізатты ұсақтаудың мақсаты қандай?", opts: ["Майдың бөлінуіне қолайлы жағдай жасау", "Майды жою", "Шикізатты минералдандыру", "Ылғалдылықты шексіз арттыру"] },
+            { id: 41, q: "Майлы дәнді ұнтақтау қандай нәтиже береді?", opts: ["Майлы жасушалардың ашылуын жеңілдетеді", "Майды толық жояды", "Ақуызды тұзға айналдырады", "Крахмал түзеді"] },
+            { id: 42, q: "Май өндірісіндегі кондиционерлеудің мақсаты қандай?", opts: ["Шикізаттың ылғалдылығы мен температурасын оңтайландыру", "Шикізатты толық мұздату", "Майды жою", "Қоспаларды көбейту"] },
+            { id: 43, q: "Майлы шикізатты жылумен өңдеудің бір мақсаты қандай?", opts: ["Майдың бөлінуін жеңілдету", "Майды толық жағу", "Ақуызды жою", "Барлық суды химиялық жолмен жою"] },
+            { id: 44, q: "Престеу алдында майлы шикізаттан не алынады?", opts: ["Май және майлы сығындыға бай материал", "Тек су", "Тек минерал", "Тек крахмал"] },
+            { id: 45, q: "Май өндірісіндегі күнжара дегеніміз не?", opts: ["Престеуден кейін қалған майлы қатты өнім", "Таза өсімдік майы", "Су ерітіндісі", "Минералды қоспа"] },
+            { id: 46, q: "Шрот дегеніміз не?", opts: ["Экстракциядан кейін алынатын майы азайтылған қатты өнім", "Таза май", "Су", "Ас тұзы"] },
+            { id: 47, q: "Күнжара мен шроттың негізгі айырмашылығы қандай?", opts: ["Олардың алыну тәсілі мен қалдық май мөлшері ерекшеленеді", "Екеуі де тек судан тұрады", "Екеуі де таза май болып табылады", "Екеуі де минералды тыңайтқыш"] },
+            { id: 48, q: "Майды алғашқы тазалаудың мақсаты қандай?", opts: ["Механикалық қоспалар мен ілеспе заттарды азайту", "Майға қоспаларды көбейту", "Майды толық жағу", "Майды крахмалға айналдыру"] },
+            { id: 49, q: "Майды сүзудің мақсаты қандай?", opts: ["Қатты бөлшектерді бөліп алу", "Майды минералға айналдыру", "Майды толық жою", "Су мөлшерін міндетті түрде арттыру"] },
+            { id: 50, q: "Майды рафинадтаудың негізгі мақсаты қандай?", opts: ["Майдың қажетсіз ілеспе заттарын азайтып, сапасын жақсарту", "Майды толық жою", "Майға топырақ қосу", "Майды крахмалға айналдыру"] },
+
+            // --- 2-БӨЛІМ: 51–100 СҰРАҚТАР ---
+            { id: 51, q: "Рафинадтау кезінде фосфолипидтерді азайту процесі қалай аталады?", opts: ["Гидратация немесе дегумминг", "Экструзия", "Кептіру", "Ұнтақтау"] },
+            { id: 52, q: "Майды бейтараптандырудың мақсаты қандай?", opts: ["Бос май қышқылдарын азайту", "Крахмал мөлшерін арттыру", "Майды мұздату", "Ақуыз мөлшерін көбейту"] },
+            { id: 53, q: "Бос май қышқылдары майдың қандай көрсеткішіне әсер етеді?", opts: ["Қышқылдық санына", "Тек ылғалдылығына", "Тек күлділігіне", "Тек тығыздығына"] },
+            { id: 54, q: "Майдың қышқылдық саны нені сипаттайды?", opts: ["Бос май қышқылдарының мөлшерін сипаттайды", "Крахмал мөлшерін көрсетеді", "Ақуыз мөлшерін көрсетеді", "Су қаттылығын көрсетеді"] },
+            { id: 55, q: "Майдың асқын тотығу саны нені сипаттайды?", opts: ["Тотығу өнімдерінің түзілу деңгейін", "Крахмал мөлшерін", "Ақуыз мөлшерін", "Минерал мөлшерін"] },
+            { id: 56, q: "Майдың тотығуы нәтижесінде қандай өзгеріс болуы мүмкін?", opts: ["Жағымсыз иіс пен дәм пайда болуы", "Крахмал түзілуі", "Ақуыздың көбеюі", "Минералдың жоғалуы ғана"] },
+            { id: 57, q: "Майды ағартудың негізгі мақсаты қандай?", opts: ["Пигменттер мен кейбір қоспаларды азайту", "Майды толық жою", "Крахмал қосу", "Су мөлшерін көбейту"] },
+            { id: 58, q: "Майды дезодорациялау дегеніміз не?", opts: ["Жағымсыз иіс пен дәм беретін ұшқыш заттарды жою", "Майды ұнтақтау", "Майға крахмал қосу", "Майды мұздату"] },
+            { id: 59, q: "Дезодорация кезінде қандай фактор маңызды?", opts: ["Бу және вакуум жағдайы", "Металл ұнтағы", "Ас тұзы", "Крахмал"] },
+            { id: 60, q: "Майды қысқы өңдеудің мақсаты қандай?", opts: ["Жоғары балқитын компоненттерді бөліп, майдың суықтағы тұрақтылығын арттыру", "Майды толық жағу", "Ақуыз мөлшерін көбейту", "Крахмал түзу"] },
+            { id: 61, q: "Өсімдік майының түсіне қандай заттар әсер етуі мүмкін?", opts: ["Каротиноидтар мен хлорофиллдер", "Крахмал", "Целлюлоза ғана", "Минералды тұз ғана"] },
+            { id: 62, q: "Майдың иісіне негізінен не әсер етеді?", opts: ["Ұшқыш ароматты және тотығу өнімдері", "Крахмал", "Целлюлоза", "Ас тұзы"] },
+            { id: 63, q: "Майды сақтау кезінде негізгі қауіптердің бірі қандай?", opts: ["Тотығу", "Крахмалдану", "Металдану", "Ақуыздану"] },
+            { id: 64, q: "Майдың тотығуын қандай жағдай жылдамдатуы мүмкін?", opts: ["Оттегі, жарық және жоғары температура", "Тек қараңғы және салқын орта", "Вакуум ғана", "Құрғақ инертті орта"] },
+            { id: 65, q: "Майды сақтауда жарықтың әсерін азайтудың мақсаты қандай?", opts: ["Тотығу процесін баяулату", "Майды қыздыру", "Майдың қышқылдығын арттыру", "Майды мұздату"] },
+            { id: 66, q: "Өсімдік майларын сақтау үшін қандай жағдай тиімді?", opts: ["Салқын, қараңғы және оттегі әсері аз орта", "Жоғары температура және жарық", "Ашық ауада қыздыру", "Ылғал орта"] },
+            { id: 67, q: "Май құрамындағы антиоксиданттардың қызметі қандай?", opts: ["Тотығу процестерін баяулату", "Майды крахмалға айналдыру", "Майды сумен араластыру", "Ақуызды жою"] },
+            { id: 68, q: "Табиғи антиоксиданттардың бірі қандай?", opts: ["Токоферолдар", "Крахмал", "Целлюлоза", "Ас тұзы"] },
+            { id: 69, q: "Өсімдік майындағы токоферолдардың маңызы қандай?", opts: ["Антиоксиданттық қасиет көрсетуі", "Крахмал түзуі", "Ақуызды ыдыратуы", "Майды минералға айналдыруы"] },
+            { id: 70, q: "Майлы дақылдардың негізгі өкілдерінің бірі қандай?", opts: ["Күнбағыс", "Бидай ғана", "Арпа ғана", "Сұлы ғана"] },
+            { id: 71, q: "Күнбағыс тұқымынан қандай негізгі өнім алынады?", opts: ["Өсімдік майы", "Крахмал", "Глютен", "Сахароза"] },
+            { id: 72, q: "Майлы дақылдарды өңдеуде қабықты бөліп алу не үшін жүргізіледі?", opts: ["Май шығымын және өнім сапасын арттыру мақсатында", "Майды толық жою үшін", "Ылғалдылықты көбейту үшін", "Крахмал түзу үшін"] },
+            { id: 73, q: "Күнбағыс дәнін май алуға дайындаудың бірінші кезеңдерінің бірі қандай?", opts: ["Тазалау", "Мұздату", "Тұздау", "Бояу"] },
+            { id: 74, q: "Майлы шикізатты сепарациялау не үшін жүргізіледі?", opts: ["Қоспалар мен фракцияларды бөлу үшін", "Майды толық жою үшін", "Ақуызды көбейту үшін", "Крахмал өндіру үшін"] },
+            { id: 75, q: "Май шығымы дегеніміз не?", opts: ["Шикізаттан алынған май мөлшерінің шикізат мөлшеріне қатынасы", "Шикізаттың ылғалдылығы", "Ақуыз мөлшері", "Күл мөлшері ғана"] },
+            { id: 76, q: "Май өндірісіндегі шығымға қандай фактор әсер етеді?", opts: ["Шикізаттың майлылығы және өңдеу тиімділігі", "Тек түсі", "Тек иісі", "Тек сыртқы пішіні"] },
+            { id: 77, q: "Престеу тиімділігін бағалауда қандай көрсеткіш маңызды?", opts: ["Қалдықтағы май мөлшері", "Тек түс", "Тек иіс", "Тек температура"] },
+            { id: 78, q: "Қалдықтағы май мөлшері жоғары болса, бұл нені көрсетуі мүмкін?", opts: ["Майды бөліп алу тиімділігінің төмендігін", "Майдың толық алынғанын", "Өнімнің міндетті түрде сапалы екенін", "Ылғалдың жоқтығын"] },
+            { id: 79, q: "Экстракцияның престеуге қарағанда артықшылығы қандай?", opts: ["Шикізаттан майды жоғары дәрежеде бөліп алуға мүмкіндік береді", "Майды толық жояды", "Қалдық майды көбейтеді", "Тек механикалық әсер етеді"] },
+            { id: 80, q: "Май экстракциясында еріткіш пен май қоспасы қалай аталады?", opts: ["Мицелла", "Кебек", "Шрот", "Эмульсиялық крахмал"] },
+            { id: 81, q: "Мицелладан еріткішті бөлу процесінің мақсаты қандай?", opts: ["Майды еріткіштен бөліп алу", "Майға су қосу", "Крахмал өндіру", "Ақуызды жою"] },
+            { id: 82, q: "Экстракциядан кейінгі шротта не көп болады?", opts: ["Ақуыз және аз мөлшердегі қалдық май", "Тек таза май", "Тек су", "Тек минерал"] },
+            { id: 83, q: "Май экстракциясында еріткішті қалпына келтіру не үшін қажет?", opts: ["Еріткішті қайта пайдалану және қауіпсіздікті арттыру үшін", "Майды жою үшін", "Ақуызды көбейту үшін", "Крахмал түзу үшін"] },
+            { id: 84, q: "Экстракциялық цехтағы қауіптердің бірі қандай?", opts: ["Органикалық еріткіштердің өрт және жарылыс қаупі", "Крахмалдың қатуы", "Судың мұздауы ғана", "Ақуыздың көбеюі"] },
+            { id: 85, q: "Еріткішпен жұмыс істейтін өндірісте қандай талап маңызды?", opts: ["Желдету және өрт қауіпсіздігін сақтау", "Ашық от қолдану", "Температураны шексіз көтеру", "Желдетуді тоқтату"] },
+            { id: 86, q: "Майлы шикізатты дайындауда қабықсыздандыру қалай аталады?", opts: ["Деһуллинг немесе қабықты ажырату", "Дезодорация", "Рафинадтау", "Ферментация"] },
+            { id: 87, q: "Майлы дәнді жару немесе ұсақтау не үшін жүргізіледі?", opts: ["Жасушалық құрылымды бұзу және майдың бөлінуін жеңілдету үшін", "Майды жою үшін", "Ақуызды толық жою үшін", "Шикізатты минералдандыру үшін"] },
+            { id: 88, q: "Майлы шикізатты жаншу нәтижесінде не алынады?", opts: ["Жұқа үлпек тәрізді материал", "Тек сұйық май", "Тек су", "Тек минерал"] },
+            { id: 89, q: "Үлпектеу процесінің мақсаты қандай?", opts: ["Майдың экстракциялануын жеңілдету", "Майды толық жою", "Шикізатты мұздату", "Крахмал түзу"] },
+            { id: 90, q: "Майлы шикізатты қуыру кезінде қандай процесс жүреді?", opts: ["Жасушалық құрылым өзгеріп, майдың бөлінуі жеңілдейді", "Май толығымен жоғалады", "Крахмал түзіледі", "Минералдар жойылады"] },
+            { id: 91, q: "Май өндіруде шикізаттың ылғалдылығы неге маңызды?", opts: ["Престеу және экстракция тиімділігіне әсер етеді", "Тек түсін өзгертеді", "Тек иісін өзгертеді", "Ешқандай әсер етпейді"] },
+            { id: 92, q: "Майлы шикізатты кондиционерлеу кезінде не бақыланады?", opts: ["Температура мен ылғалдылық", "Тек түс", "Тек иіс", "Тек көлем"] },
+            { id: 93, q: "Престеу температурасының шамадан тыс жоғары болуы неге әкелуі мүмкін?", opts: ["Май сапасының төмендеуіне және тотығу процестерінің күшеюіне", "Майдың сапасының міндетті түрде жақсаруына", "Ақуыздың көбеюіне", "Крахмалдың түзілуіне"] },
+            { id: 94, q: "Майды механикалық тазалау үшін қандай аппарат қолданылады?", opts: ["Сүзгі немесе фильтр-пресс", "Экструдер ғана", "Нория ғана", "Кептіргіш қана"] },
+            { id: 95, q: "Центрифугалау не үшін қолданылуы мүмкін?", opts: ["Сұйықтықтағы бөлшектерді немесе фазаларды бөлу үшін", "Майды жағу үшін", "Крахмал түзу үшін", "Ақуызды синтездеу үшін"] },
+            { id: 96, q: "Май өндірісіндегі тұндырудың мақсаты қандай?", opts: ["Ауыр механикалық бөлшектерді шөктіру", "Майды толық буландыру", "Ақуызды көбейту", "Крахмал түзу"] },
+            { id: 97, q: "Май эмульсиясы дегеніміз не?", opts: ["Бір-бірінде нашар еритін сұйық фазалардың дисперсті жүйесі", "Тек таза май", "Тек таза су", "Құрғақ ұнтақ"] },
+            { id: 98, q: "Майды гидратациялау кезінде қандай компоненттер бөлінеді?", opts: ["Гидратталатын фосфолипидтер", "Крахмал түйіршіктері ғана", "Целлюлоза ғана", "Металл бөлшектері"] },
+            { id: 99, q: "Фосфолипидтердің майдағы артық мөлшері қандай мәселе тудыруы мүмкін?", opts: ["Майдың тазалығын және тұрақтылығын төмендетуі мүмкін", "Майдың толық кристалдануын тоқтатады", "Майды крахмалға айналдырады", "Ақуызды көбейтеді"] },
+            { id: 100, q: "Рафинадталған майдың негізгі артықшылығы қандай?", opts: ["Қажетсіз ілеспе заттардың мөлшері азайтылған", "Крахмал мөлшері жоғары", "Су мөлшері өте жоғары", "Қоспалар әдейі көбейтілген"] },
+
+            // --- 3-БӨЛІМ: 101–150 СҰРАҚТАР ---
+            { id: 101, q: "Майды бейтараптандыруда қандай реагент жиі пайдаланылады?", opts: ["Сілті ерітіндісі", "Крахмал ерітіндісі", "Минералды май", "Құрғақ ауа"] },
+            { id: 102, q: "Бейтараптандыру нәтижесінде қандай өнім түзіледі?", opts: ["Сабын және су фазасы түзіледі", "Крахмал түзіледі", "Ақуыз түзіледі", "Целлюлоза түзіледі"] },
+            { id: 103, q: "Сабындану реакциясы дегеніміз не?", opts: ["Майлардың сілтімен әрекеттесуі", "Крахмалдың сумен араласуы", "Ақуыздың мұздауы", "Судың булануы"] },
+            { id: 104, q: "Майды ағартуда қандай материалдар қолданылуы мүмкін?", opts: ["Адсорбенттер", "Крахмал ерітінділері ғана", "Металл ұнтағы ғана", "Ас тұзы ғана"] },
+            { id: 105, q: "Ағартқыш адсорбенттің негізгі қызметі қандай?", opts: ["Пигменттер мен кейбір қоспаларды адсорбциялау", "Майды толық жою", "Ақуызды көбейту", "Крахмал түзу"] },
+            { id: 106, q: "Майды дезодорациялау қандай принципке негізделеді?", opts: ["Ұшқыш заттарды бу арқылы және вакуумда жоюға", "Майды ұнтақтауға", "Майды мұздатуға", "Майға крахмал қосуға"] },
+            { id: 107, q: "Вакуумның дезодорациядағы рөлі қандай?", opts: ["Ұшқыш заттардың төмен температурада бөлінуін жеңілдетеді", "Майды крахмалға айналдырады", "Майдың құрамын көбейтеді", "Ақуыз түзеді"] },
+            { id: 108, q: "Дезодорация температурасы тым жоғары болса не болуы мүмкін?", opts: ["Майдың термиялық бұзылуы күшеюі мүмкін", "Майдың сапасы міндетті түрде артады", "Крахмал мөлшері көбейеді", "Су мөлшері көбейеді"] },
+            { id: 109, q: "Майдың пероксидтік саны жоғары болса, бұл нені көрсетеді?", opts: ["Майдың тотығу процестерінің жүргенін", "Крахмалдың көп екенін", "Ақуыздың көп екенін", "Ылғалдың жоқ екенін"] },
+            { id: 110, q: "Майдың қышқылдық саны жоғарылауы нені білдіреді?", opts: ["Бос май қышқылдарының мөлшері артқанын", "Крахмал мөлшері артқанын", "Ақуыз мөлшері артқанын", "Минерал мөлшері артқанын"] },
+            { id: 111, q: "Май гидролизінің нәтижесінде не түзіледі?", opts: ["Глицерин және май қышқылдары", "Крахмал және глюкоза", "Ақуыз және аминқышқылдары", "Целлюлоза және минералдар"] },
+            { id: 112, q: "Триацилглицерол молекуласы неден тұрады?", opts: ["Глицерин мен үш май қышқылының қалдықтарынан", "Глюкоза мен минералдардан", "Ақуыз бен крахмалдан", "Целлюлоза мен судан"] },
+            { id: 113, q: "Қаныққан май қышқылдарының ерекшелігі қандай?", opts: ["Көмірсутек тізбегінде қос байланыс болмайды", "Міндетті түрде үш қос байланысы болады", "Тек ароматты қосылыстардан тұрады", "Құрамында азот көп болады"] },
+            { id: 114, q: "Қанықпаған май қышқылдарының ерекшелігі қандай?", opts: ["Кемінде бір қос байланысы болады", "Қос байланысы мүлдем болмайды", "Тек минералдан тұрады", "Тек ақуыздан тұрады"] },
+            { id: 115, q: "Линол қышқылының ерекшелігі қандай?", opts: ["Ол полиқанықпаған май қышқылы", "Ол минералды тұз", "Ол ақуыз", "Ол крахмал"] },
+            { id: 116, q: "Олеин қышқылы қандай май қышқылына жатады?", opts: ["Бір қанықпаған май қышқылына", "Қаныққан май қышқылына ғана", "Ақуызға", "Көмірсуға"] },
+            { id: 117, q: "Май қышқылдарының тотығуы қандай реакцияға жатады?", opts: ["Липидтердің тотығу процесіне", "Крахмалдың желімденуіне", "Ақуыздың синтезіне", "Минералдануға"] },
+            { id: 118, q: "Майдың гидролитикалық бұзылуын не жылдамдатуы мүмкін?", opts: ["Ылғал, ферменттер және қолайсыз сақтау жағдайы", "Тек құрғақ орта", "Төмен температура ғана", "Вакуум ғана"] },
+            { id: 119, q: "Липаза ферментінің белсенділігі қандай өзгеріске әкелуі мүмкін?", opts: ["Майдың гидролизіне және бос май қышқылдарының көбеюіне", "Крахмалдың түзілуіне", "Ақуыздың түзілуіне", "Минералдардың түзілуіне"] },
+            { id: 120, q: "Майлы шикізатты дұрыс сақтау не үшін қажет?", opts: ["Майдың тотығуы мен сапасының төмендеуін болдырмау үшін", "Майды әдейі тотықтыру үшін", "Ылғалдылықты көбейту үшін", "Крахмал түзу үшін"] },
+            { id: 121, q: "Майлы шикізаттағы бөгде қоспалар қандай әсер етуі мүмкін?", opts: ["Өнім сапасын төмендетуі мүмкін", "Май шығымын міндетті түрде арттырады", "Ақуыз мөлшерін арттырады", "Майды рафинадтайды"] },
+            { id: 122, q: "Май өндірісіндегі технологиялық желінің бірінші кезеңдерінің бірі қандай?", opts: ["Шикізатты қабылдау және сапасын бақылау", "Дезодорация", "Қаптау", "Дайын өнімді сақтау"] },
+            { id: 123, q: "Шикізат сапасын бақылауда қандай көрсеткіш маңызды?", opts: ["Майлылық, ылғалдылық және қоспалар мөлшері", "Тек түсі", "Тек пішіні", "Тек көлемі"] },
+            { id: 124, q: "Майлы тұқымдардың майлылығы қалай анықталады?", opts: ["Зертханалық әдістер арқылы", "Тек көзбен бағалау арқылы", "Тек иісі бойынша", "Тек түсі бойынша"] },
+            { id: 125, q: "Майлы шикізаттағы ылғалдың шамадан тыс болуы қандай қауіп тудырады?", opts: ["Сапаның төмендеуі және сақтау тұрақтылығының нашарлауы", "Май шығымының міндетті түрде артуы", "Ақуыздың синтезі", "Крахмал түзілуі"] },
+            { id: 126, q: "Астық ұрығынан май алудың негізгі артықшылығы қандай?", opts: ["Құнды маймен қатар қосымша өнімдерді тиімді пайдалануға мүмкіндік береді", "Барлық қоректік заттарды жояды", "Тек қалдық өндіреді", "Крахмал мөлшерін көбейтеді"] },
+            { id: 127, q: "Бидай ұрығы майының ерекшеліктерінің бірі қандай?", opts: ["Биологиялық белсенді компоненттерге бай болуы", "Тек минералдан тұруы", "Крахмал мөлшерінің өте жоғары болуы", "Судың негізгі компонент болуы"] },
+            { id: 128, q: "Астық ұрығын май алуға дейін не үшін тұрақтандырады?", opts: ["Липаза белсенділігін төмендетіп, майдың бұзылуын тежеу үшін", "Майды толық жою үшін", "Крахмал өндіру үшін", "Ақуызды минералдандыру үшін"] },
+            { id: 129, q: "Ұрықтағы липаза белсенділігі жоғары болса, не болады?", opts: ["Майдың гидролизі және қышқылдықтың артуы мүмкін", "Майдың тұрақтылығы артады", "Крахмал көбейеді", "Ақуыз түзіледі"] },
+            { id: 130, q: "Май өндіруде шикізатты тұрақтандырудың мақсаты қандай?", opts: ["Ферменттік белсенділікті төмендетіп, сақтау тұрақтылығын арттыру", "Майды жою", "Су мөлшерін көбейту", "Крахмал түзу"] },
+            { id: 131, q: "Астықты терең өңдеудің кешенді технологиясы нені көздейді?", opts: ["Шикізаттың барлық құнды бөліктерін барынша толық пайдалануды", "Тек бір өнім алуды", "Барлық қалдықтарды жоюды", "Тек суды пайдалануды"] },
+            { id: 132, q: "Қалдықсыз технологияның негізгі қағидасы қандай?", opts: ["Қосалқы өнімдер мен қалдықтарды қайта пайдалану", "Қалдықтарды көбейту", "Барлық жанама өнімдерді жою", "Тек бір операция жүргізу"] },
+            { id: 133, q: "Кебектен қандай функционалдық өнім алуға болады?", opts: ["Тағамдық талшық концентраты", "Таза металл", "Минералды май", "Ас тұзы"] },
+            { id: 134, q: "Астық кебегіндегі арабиноксиландар қандай компонентке жатады?", opts: ["Полисахаридтерге", "Майларға", "Минералдарға", "Ақуыздарға ғана"] },
+            { id: 135, q: "Астықтан глюкоза сиропын алу үшін қандай процесс маңызды?", opts: ["Крахмалдың ферменттік гидролизі", "Майды престеу", "Майды рафинадтау", "Дезодорация"] },
+            { id: 136, q: "Глюкоамилаза ферментінің негізгі әсері қандай?", opts: ["Крахмал гидролизінен глюкоза түзілуін қамтамасыз етеді", "Майды гидролиздейді", "Ақуызды синтездейді", "Целлюлозаны минералдандырады"] },
+            { id: 137, q: "Крахмал гидролизінің алғашқы өнімдерінің бірі қандай?", opts: ["Декстриндер", "Май қышқылдары", "Аминқышқылдары", "Минералды тұздар"] },
+            { id: 138, q: "Мальтоза қандай затқа жатады?", opts: ["Дисахаридке", "Липидке", "Ақуызға", "Минералға"] },
+            { id: 139, q: "Глюкоза қандай көмірсуға жатады?", opts: ["Моносахаридке", "Дисахаридке", "Полипептидке", "Липидке"] },
+            { id: 140, q: "Крахмалдың желімденуі дегеніміз не?", opts: ["Су мен жылу әсерінен крахмал түйіршіктерінің ісініп, құрылымының өзгеруі", "Майдың қатаюы", "Ақуыздың тотығуы", "Минералдың еруі"] },
+            { id: 141, q: "Крахмалдың клейстерлену температурасы неге байланысты?", opts: ["Крахмал түрі, ылғалдылық және орта жағдайына", "Тек түсіне", "Тек иісіне", "Тек қысымға"] },
+            { id: 142, q: "Астықтан модификацияланған крахмал алу мақсаты қандай?", opts: ["Крахмалдың технологиялық қасиеттерін жақсарту", "Крахмалды толық жою", "Май алу", "Ақуыз өндіру"] },
+            { id: 143, q: "Модификацияланған крахмал қайда қолданылуы мүмкін?", opts: ["Тағам өнеркәсібінде қоюландырғыш және тұрақтандырғыш ретінде", "Тек металлургияда", "Тек отын ретінде", "Тек құрылыс материалы ретінде"] },
+            { id: 144, q: "Астық ақуыздарын бөліп алу үшін қандай әдістер қолданылуы мүмкін?", opts: ["Еріту, тұндыру, мембраналық бөлу және басқа технологиялар", "Тек мұздату", "Тек жағу", "Тек бояу"] },
+            { id: 145, q: "Ақуыз концентраты дегеніміз не?", opts: ["Ақуыз мөлшері жоғарылаған өнім", "Тек майдан тұратын өнім", "Тек судан тұратын өнім", "Тек минералдан тұратын өнім"] },
+            { id: 146, q: "Ақуыз изолятының концентраттан негізгі айырмашылығы қандай?", opts: ["Ақуыздың тазалығы мен мөлшері жоғарырақ", "Май мөлшері міндетті түрде жоғары", "Су мөлшері шексіз жоғары", "Крахмал мөлшері ең жоғары"] },
+            { id: 147, q: "Астық ақуыздарының тағамдық маңызы неде?", opts: ["Адам ағзасына қажетті аминқышқылдарының көзі болуы мүмкін", "Тек минерал көзі", "Тек су көзі", "Тек май көзі"] },
+            { id: 148, q: "Глютенді негізінен қай дақылдан алады?", opts: ["Бидайдан", "Күнбағыстан", "Соядан ғана", "Күріш майынан"] },
+            { id: 149, q: "Глютеннің технологиялық қасиеттерінің бірі қандай?", opts: ["Қамырдың серпімділігі мен газ ұстау қабілетін қамтамасыз ету", "Майды рафинадтау", "Крахмалды жою", "Минералдарды бөлу"] },
+            { id: 150, q: "Астықты терең өңдеуде ферменттерді таңдаудың негізгі қағидасы қандай?", opts: ["Қажетті субстратқа әсер ететін ферментті таңдау", "Кез келген ферментті қолдану", "Тек майға әсер ететін ферментті қолдану", "Ферментті мүлдем қолданбау"] },
+
+            // --- 4-БӨЛІМ: 151–200 СҰРАҚТАР ---
+            { id: 151, q: "Ферменттік гидролиз тиімділігіне не әсер етеді?", opts: ["Температура, рН, фермент мөлшері және уақыт", "Тек өнім түсі", "Тек ыдыс көлемі", "Тек қысым"] },
+            { id: 152, q: "Ферменттердің белсенділігіне рН қалай әсер етеді?", opts: ["Әр ферменттің оңтайлы рН аймағы болады", "рН ешқашан әсер етпейді", "Барлық фермент үшін бірдей болады", "Тек температура әсер етеді"] },
+            { id: 153, q: "Ферменттік процесте температураны тым жоғарылату неге әкелуі мүмкін?", opts: ["Ферменттің белсенділігінің төмендеуіне немесе денатурациясына", "Фермент белсенділігінің шексіз артуына", "Крахмалдың көбеюіне", "Майдың түзілуіне"] },
+            { id: 154, q: "Ферментті иммобилизациялау дегеніміз не?", opts: ["Ферментті белгілі бір тасымалдаушыға бекіту", "Ферментті жағу", "Ферментті мұздату ғана", "Ферментті минералға айналдыру"] },
+            { id: 155, q: "Иммобилизацияланған ферменттердің артықшылығы қандай?", opts: ["Қайта пайдалануға және процесті басқаруға мүмкіндік береді", "Бір рет қолданылып толық жойылады", "Тек жоғары температурада жұмыс істейді", "Барлық субстратты жояды"] },
+            { id: 156, q: "Биотехнологиялық процестерде рН бақылауы не үшін қажет?", opts: ["Микроорганизмдер мен ферменттердің тиімді жұмысын қамтамасыз ету үшін", "Тек өнім түсін өзгерту үшін", "Майды толық жою үшін", "Қысымды арттыру үшін"] },
+            { id: 157, q: "Өндірістік ферментацияда стерильдік не үшін қажет?", opts: ["Бөгде микроорганизмдердің дамуын болдырмау үшін", "Өнімге қоспа қосу үшін", "Майды тотықтыру үшін", "Крахмал түзу үшін"] },
+            { id: 158, q: "Астықтан спирт өндірудің негізгі кезеңдерінің бірі қандай?", opts: ["Қанттандыру және ашыту", "Майды рафинадтау", "Дезодорация", "Престеу"] },
+            { id: 159, q: "Спирт өндірісінде ашытылатын ерітінді қалай аталады?", opts: ["Ашыту ортасы немесе сусло", "Шрот", "Күнжара", "Рафинат"] },
+            { id: 160, q: "Спирттік ашу нәтижесінде негізгі өнім қандай?", opts: ["Этанол", "Май", "Крахмал", "Целлюлоза"] },
+            { id: 161, q: "Этанол өндірісінде көмірқышқыл газы қандай өнім болып табылады?", opts: ["Ашытудың жанама өнімі", "Негізгі май өнімі", "Ақуыз концентраты", "Минералды өнім"] },
+            { id: 162, q: "Дистилляцияның негізгі мақсаты қандай?", opts: ["Қоспаларды қайнау температураларының айырмашылығы бойынша бөлу", "Крахмал түзу", "Майды престеу", "Ақуызды синтездеу"] },
+            { id: 163, q: "Ректификация дегеніміз не?", opts: ["Қоспаларды көпсатылы айдау арқылы жоғары дәрежеде бөлу", "Майды механикалық престеу", "Дәнді ұнтақтау", "Өнімді мұздату"] },
+            { id: 164, q: "Спиртті ректификациялау нәтижесінде не алынады?", opts: ["Тазалығы жоғары этил спирті", "Күнбағыс майы", "Кебек", "Шрот"] },
+            { id: 165, q: "Астықты терең өңдеуде кептіру процесінің энергетикалық тиімділігі неге байланысты?", opts: ["Жылу режимі, ауа параметрлері және материал ылғалдылығына", "Тек дән түсіне", "Тек дән пішініне", "Тек аппарат түсіне"] },
+            { id: 166, q: "Кептіру процесіндегі салыстырмалы ылғалдылық неге әсер етеді?", opts: ["Ылғалдың материалдан ауаға өту қарқынына", "Майдың химиялық құрамына ғана", "Ақуыздың синтезіне", "Крахмалдың түзілуіне"] },
+            { id: 167, q: "Астықты терең өңдеу кезінде шаңның пайда болуы қандай қауіп тудырады?", opts: ["Өрт және жарылыс қаупін арттыруы мүмкін", "Май шығымын арттырады", "Ақуызды көбейтеді", "Крахмал түзеді"] },
+            { id: 168, q: "Ұнтақталған астық шаңының жарылғыштығы неге байланысты?", opts: ["Бөлшек өлшемі, концентрациясы, тұтану көзі және басқа факторларға", "Тек түсіне", "Тек иісіне", "Тек ылғалсыздығына"] },
+            { id: 169, q: "Астық өңдеу кәсіпорнында аспирацияның мақсаты қандай?", opts: ["Шаңды ұстап, жұмыс аймағының ауасын тазарту", "Май өндіру", "Крахмал түзу", "Өнімді мұздату"] },
+            { id: 170, q: "Аспирациялық жүйеде шаңды ұстауға қандай аппарат қолданылуы мүмкін?", opts: ["Циклон немесе сүзгі", "Пресс", "Экстрактор ғана", "Дезодоратор"] },
+            { id: 171, q: "Циклонның негізгі қызметі қандай?", opts: ["Ауа ағынынан қатты бөлшектерді бөлу", "Майды рафинадтау", "Крахмалды гидролиздеу", "Ақуызды ашыту"] },
+            { id: 172, q: "Май өндірісінде технологиялық процестерді автоматтандырудың мақсаты қандай?", opts: ["Процесті тұрақты, қауіпсіз және тиімді басқару", "Барлық жабдықты қолмен басқару", "Өнімді жою", "Қалдықты көбейту"] },
+            { id: 173, q: "Температураны өлшейтін негізгі датчик қандай?", opts: ["Температура датчигі", "Деңгей датчигі", "Ылғал датчигі ғана", "Қысым клапаны"] },
+            { id: 174, q: "Қысымды өлшеуге арналған құрал қандай?", opts: ["Манометр немесе қысым датчигі", "Термометр ғана", "Сүзгі", "Пресс"] },
+            { id: 175, q: "Сұйықтық деңгейін бақылауға арналған құрал қандай?", opts: ["Деңгей датчигі", "Термометр", "Манометр", "Вентиль ғана"] },
+            { id: 176, q: "Май өндірісіндегі автоматтандыру жүйесінде PLC не үшін қолданылады?", opts: ["Технологиялық процесті бағдарламалық басқару үшін", "Майды сүзу үшін", "Крахмал өндіру үшін", "Дәнді кептіру үшін ғана"] },
+            { id: 177, q: "PLC-ге қандай ақпарат беріледі?", opts: ["Датчиктерден алынған технологиялық параметрлер", "Тек өнім атауы", "Тек оператордың аты", "Тек кәсіпорын мекенжайы"] },
+            { id: 178, q: "Автоматтандырылған жүйедегі атқарушы механизмнің қызметі қандай?", opts: ["Басқару сигналын физикалық әрекетке айналдыру", "Тек ақпарат сақтау", "Тек өнімді өлшеу", "Тек есеп жүргізу"] },
+            { id: 179, q: "Май өндірісіндегі температураны автоматты реттеу не үшін қажет?", opts: ["Технологиялық режимді тұрақты сақтау үшін", "Өнімді міндетті түрде қыздыру үшін", "Майды жою үшін", "Крахмал өндіру үшін"] },
+            { id: 180, q: "Технологиялық процестің мониторингі дегеніміз не?", opts: ["Процесс параметрлерін үздіксіз немесе мерзімді бақылау", "Өнімді тек сақтау", "Құжаттарды жою", "Аппаратты бояу"] },
+            { id: 181, q: "Астықты терең өңдеуде цифрландырудың артықшылығы қандай?", opts: ["Деректерді жинау, талдау және процесті оңтайландыру", "Барлық процестерді тоқтату", "Қалдықтарды көбейту", "Өнім сапасын төмендету"] },
+            { id: 182, q: "MES жүйесінің өндірістегі негізгі қызметі қандай?", opts: ["Өндірістік операцияларды жедел басқару және бақылау", "Тек бухгалтерлік есеп жүргізу", "Тек өнімді тасымалдау", "Тек ғимаратты жылыту"] },
+            { id: 183, q: "ERP жүйесі не үшін қолданылады?", opts: ["Кәсіпорын ресурстарын кешенді басқару үшін", "Тек майды сүзу үшін", "Тек астықты ұнтақтау үшін", "Тек температураны өлшеу үшін"] },
+            { id: 184, q: "HACCP жүйесінің негізгі мақсаты қандай?", opts: ["Тағам қауіпсіздігіне әсер ететін қауіпті факторларды басқару", "Өнімді арзандату ғана", "Май шығымын міндетті түрде көбейту", "Қаптаманы бояу"] },
+            { id: 185, q: "HACCP жүйесінде критикалық бақылау нүктесі дегеніміз не?", opts: ["Қауіпті факторды болдырмауға немесе бақылауға болатын маңызды кезең", "Кәсіпорынның кіреберісі ғана", "Қойманың атауы", "Құжаттар шкафы"] },
+            { id: 186, q: "Астықты қайта өңдеу кезінде микробиологиялық қауіптің көзі қандай болуы мүмкін?", opts: ["Бактериялар, ашытқылар және зеңдер", "Металл ғана", "Су буы ғана", "Крахмал ғана"] },
+            { id: 187, q: "Микотоксиндер дегеніміз не?", opts: ["Кейбір зең саңырауқұлақтары түзетін улы метаболиттер", "Майдың негізгі компоненттері", "Крахмал түрлері", "Ақуыздар"] },
+            { id: 188, q: "Астықтағы микотоксиндерді бақылаудың маңызы қандай?", opts: ["Азық-түлік және жем қауіпсіздігін қамтамасыз ету", "Май шығымын арттыру ғана", "Крахмал түзу", "Өнімді бояу"] },
+            { id: 189, q: "Шикізатты қабылдау кезінде қандай бақылау жүргізіледі?", opts: ["Сапалық және қауіпсіздік көрсеткіштерін анықтау", "Тек түсін анықтау", "Тек көлемін өлшеу", "Тек қаптамасын тексеру"] },
+            { id: 190, q: "Астықтың ылғалдылығы не үшін анықталады?", opts: ["Сақтау тұрақтылығы мен өңдеу режимін бағалау үшін", "Тек түсін анықтау үшін", "Тек май қышқылдығын анықтау үшін", "Тек ақуызды анықтау үшін"] },
+            { id: 191, q: "Астықтың күлділігі нені сипаттайды?", opts: ["Минералды заттардың жалпы мөлшерін сипаттайды", "Май мөлшерін ғана", "Су мөлшерін ғана", "Крахмалдың толық мөлшерін ғана"] },
+            { id: 192, q: "Астықтың табиғи түсіне қандай факторлар әсер етеді?", opts: ["Дақыл түрі, пісіп-жетілуі және сақтау жағдайы", "Тек қысым", "Тек май мөлшері", "Тек қаптама"] },
+            { id: 193, q: "Астықтың бөгде иісі нені көрсетуі мүмкін?", opts: ["Сақтау немесе сапа проблемаларын", "Міндетті түрде жоғары сапаны", "Майдың көп екенін", "Крахмалдың көп екенін"] },
+            { id: 194, q: "Терең өңдеу кезінде өнімдердің шығымын арттырудың бір жолы қандай?", opts: ["Технологиялық режимдерді оңтайландыру", "Барлық жанама өнімдерді жою", "Шикізатты бақылаусыз пайдалану", "Аппараттарды тоқтату"] },
+            { id: 195, q: "Технологиялық шығын дегеніміз не?", opts: ["Процесс барысында өнімнің немесе шикізаттың белгілі бір бөлігінің жоғалуы", "Тек дайын өнім мөлшері", "Тек су мөлшері", "Тек жабдық массасы"] },
+            { id: 196, q: "Өндірістегі материалдық баланс не үшін жасалады?", opts: ["Шикізат пен өнім қозғалысын сандық бағалау үшін", "Тек жабдық түсін анықтау үшін", "Қызметкерлер санын анықтау үшін", "Ғимарат биіктігін өлшеу үшін"] },
+            { id: 197, q: "Материалдық баланс қандай принципке негізделеді?", opts: ["Кіріс пен шығыс массаларының өзара байланысына", "Тек температураға", "Тек қысымға", "Тек түске"] },
+            { id: 198, q: "Май өндірісіндегі май балансы нені анықтауға көмектеседі?", opts: ["Майдың шикізаттан алыну және өнімдер арасында бөлінуін", "Тек су мөлшерін", "Тек ақуыз мөлшерін", "Тек жабдық массасын"] },
+            { id: 199, q: "Май өндіру тиімділігінің негізгі көрсеткіштерінің бірі қандай?", opts: ["Май шығымы", "Ғимарат биіктігі", "Қызметкерлер саны", "Қойма көлемі ғана"] },
+            { id: 200, q: "Өнімнің өзіндік құнын төмендетудің тиімді жолы қандай?", opts: ["Шикізат пен энергияны тиімді пайдалану және шығындарды азайту", "Қалдықтарды көбейту", "Өнім сапасын төмендету", "Энергияны артық жұмсау"] }
+        ];
+
+        // ЕСКЕРТУ: Құжаттағы соңғы сұрақтарды да толық қамту үшін 200-ге дейін реттелген,
+        // ал құжаттағы 151-200 аралығындағы қалған бірегей сұрақтарды (экономика, экология, сапа, CIP, HACCP т.б.)
+        // міндетті түрде 151-200 бөліміне дәл орналастырайық!
+        // Төменде құжаттың 151–200 аралығындағы нақты соңғы 50 сұрағын толықтырамыз (құжатта 151-244 аралығында қосымша сұрақтар болғандықтан, барлық бірегей сұрақтар саны ~235).
+        // Пайдаланушы шарты: "50 сұрақтан бөліп жаса, сұрақтар толығымен қамтылсын".
+        // Сондықтан біз құжаттағы БАРЛЫҚ бірегей сұрақтарды (235 сұрақты) ешқайсысын қалдырмай енгіземіз және оларды 50 сұрақтан 5 бөлімге (1-50, 51-100, 101-150, 151-200, 201-235) бөлеміз!
+        const EXTRA_UNIQUE_QUESTIONS = [
+            { id: 201, q: "Астықты терең өңдеу кәсіпорнының экономикалық тиімділігі неге байланысты?", opts: ["Өнім шығымы, сапасы, ресурстарды пайдалану және нарықтық құнға", "Тек ғимарат көлеміне", "Тек қызметкерлер санына", "Тек жабдық түсіне"] },
+            { id: 202, q: "Қосымша өнімдерді тиімді пайдалану қандай нәтиже береді?", opts: ["Өндірістің экономикалық тиімділігін арттырады", "Шығынды міндетті түрде арттырады", "Өнім сапасын төмендетеді", "Өндірісті тоқтатады"] },
+            { id: 203, q: "Кебекті мал азығына пайдалану қандай бағытқа жатады?", opts: ["Қосымша өнімді қайта пайдалану", "Қалдықты жою", "Майды рафинадтау", "Крахмалды гидролиздеу"] },
+            { id: 204, q: "Май өндірісінің жанама өнімі шроттың негізгі құндылығы неде?", opts: ["Ақуызға бай болуы", "Тек суға бай болуы", "Тек минералдан тұруы", "Тек майдан тұруы"] },
+            { id: 205, q: "Күнжараны қандай мақсатта пайдалануға болады?", opts: ["Жемдік және тағамдық ақуыз көзі ретінде", "Тек отын ретінде", "Тек су көзі ретінде", "Тек минерал ретінде"] },
+            { id: 206, q: "Май өндірісінде энергияны үнемдеудің бір жолы қандай?", opts: ["Жылуды қайта пайдалану және технологиялық режимді оңтайландыру", "Жылу шығынын арттыру", "Барлық жабдықты бір уақытта қыздыру", "Жылуды атмосфераға толық шығару"] },
+            { id: 207, q: "Жылу алмастырғыштың негізгі қызметі қандай?", opts: ["Бір ортадан екіншісіне жылу беру", "Майды механикалық ұнтақтау", "Крахмал өндіру", "Ақуызды бөлу ғана"] },
+            { id: 208, q: "Өндірістік жылуды рекуперациялау дегеніміз не?", opts: ["Қалдық жылуды қайта пайдалану", "Жылуды жою", "Жылуды тек сақтау", "Жылуды мұздату"] },
+            { id: 209, q: "Астықты терең өңдеуде су шығынын азайтудың бір жолы қандай?", opts: ["Суды қайта айналымға енгізу және технологияны оңтайландыру", "Суды шексіз пайдалану", "Суды төгіп тастау", "Барлық процестерде суды көбейту"] },
+            { id: 210, q: "Өндірістік ағын суларды тазалаудың мақсаты қандай?", opts: ["Қоршаған ортаға түсетін ластануды азайту", "Ластануды көбейту", "Майды жою", "Крахмал өндіру"] },
+            { id: 211, q: "Астық өңдеу қалдықтарын кәдеге жарату дегеніміз не?", opts: ["Қалдықтарды пайдалы өнім немесе ресурс ретінде қайта пайдалану", "Қалдықтарды міндетті түрде өртеу", "Қалдықтарды көбейту", "Қалдықтарды суға төгу"] },
+            { id: 212, q: "Биогаз өндіруге қандай шикізат жарамды болуы мүмкін?", opts: ["Органикалық өндірістік қалдықтар", "Металл қалдықтары", "Минералды тұздар ғана", "Құрғақ құм"] },
+            { id: 213, q: "Астық өңдеу кәсіпорнындағы экологиялық тиімділіктің көрсеткіші қандай?", opts: ["Қалдықтар мен шығарындылардың азаюы", "Қалдықтардың көбеюі", "Су шығынының өсуі", "Энергия шығынының өсуі"] },
+            { id: 214, q: "Май өндірісіндегі еріткішті рекуперациялаудың экологиялық маңызы қандай?", opts: ["Еріткіш шығынын және қоршаған ортаға шығарындыны азайтады", "Еріткіш шығынын көбейтеді", "Май шығымын жояды", "Су шығынын көбейтеді"] },
+            { id: 215, q: "Май өндіруде герметикалық жабдықтың артықшылығы қандай?", opts: ["Еріткіш буларының таралуын азайтып, қауіпсіздікті арттырады", "Майды жояды", "Қалдықты көбейтеді", "Ауадағы шаңды арттырады"] },
+            { id: 216, q: "Өсімдік майының тағамдық құндылығы неге байланысты?", opts: ["Май қышқылдарының құрамы және биологиялық белсенді компоненттеріне", "Тек түсіне", "Тек иісіне", "Тек ыдыс көлеміне"] },
+            { id: 217, q: "Полиқанықпаған май қышқылдарының тағамдық маңызы қандай?", opts: ["Адам ағзасына қажетті май қышқылдарының көзі болуы", "Тек минерал көзі болуы", "Крахмал көзі болуы", "Ақуыз көзі болуы"] },
+            { id: 218, q: "Омега-3 май қышқылдары қандай топқа жатады?", opts: ["Полиқанықпаған май қышқылдарына", "Қаныққан май қышқылдарына ғана", "Көмірсуларға", "Ақуыздарға"] },
+            { id: 219, q: "Омега-6 май қышқылдарының бірі қандай?", opts: ["Линол қышқылы", "Глицерин", "Глюкоза", "Сахароза"] },
+            { id: 220, q: "Өсімдік майындағы транс-май қышқылдарының түзілуін не үшін шектеу қажет?", opts: ["Денсаулыққа қолайсыз әсер ету қаупіне байланысты", "Май шығымын арттыру үшін", "Крахмал түзу үшін", "Ақуызды көбейту үшін"] },
+            { id: 221, q: "Гидрогенизация процесінің мәні неде?", opts: ["Қанықпаған байланыстарға сутекті қосу", "Майды толық жағу", "Крахмалды гидролиздеу", "Ақуызды бөлу"] },
+            { id: 222, q: "Майларды гидрогенизациялау не үшін қолданылған?", opts: ["Майдың қаттылығын және технологиялық қасиеттерін өзгерту үшін", "Майды толық жою үшін", "Крахмал өндіру үшін", "Су мөлшерін арттыру үшін"] },
+            { id: 223, q: "Фракциялау дегеніміз не?", opts: ["Майды әртүрлі физикалық қасиеттері бар фракцияларға бөлу", "Майды толық жағу", "Крахмал өндіру", "Ақуызды жою"] },
+            { id: 224, q: "Майды фракциялау қандай қасиетке негізделуі мүмкін?", opts: ["Компоненттердің балқу температураларының айырмашылығына", "Тек түсіне", "Тек иісіне", "Тек қышқылдығына"] },
+            { id: 225, q: "Майды кристалдандырудың мақсаты қандай?", opts: ["Белгілі триацилглицеролдарды қатты фазаға бөліп шығару", "Майды толық буландыру", "Крахмал түзу", "Ақуызды көбейту"] },
+            { id: 226, q: "Майдың балқу температурасы неге байланысты?", opts: ["Май қышқылдарының құрамына және триацилглицеролдардың құрылымына", "Тек түсіне", "Тек иісіне", "Тек қаптамасына"] },
+            { id: 227, q: "Майдың консистенциясы нені сипаттайды?", opts: ["Майдың физикалық құрылымын және қаттылығын", "Тек химиялық құрамын", "Тек су мөлшерін", "Тек ақуыз мөлшерін"] },
+            { id: 228, q: "Арнайы май технологияларының бір бағыты қандай?", opts: ["Майдың құрамын немесе қасиетін мақсатты түрде өзгерту", "Майды толық жою", "Крахмал өндіру", "Ақуызды жағу"] },
+            { id: 229, q: "Май қышқылдарының құрамын талдаудың мақсаты қандай?", opts: ["Майдың тағамдық және технологиялық қасиеттерін бағалау", "Тек түсін анықтау", "Тек иісін анықтау", "Тек ылғалдылығын анықтау"] },
+            { id: 230, q: "Газды хроматография май өндірісінде не үшін қолданылуы мүмкін?", opts: ["Май қышқылдарының құрамын анықтау үшін", "Дәнді ұнтақтау үшін", "Майды механикалық сүзу үшін", "Крахмалды кептіру үшін"] },
+            { id: 231, q: "Спектрофотометриялық әдістер май өндірісінде не үшін қолданылуы мүмкін?", opts: ["Кейбір пигменттер мен тотығу көрсеткіштерін анықтау үшін", "Майды престеу үшін", "Крахмал өндіру үшін", "Шротты ұнтақтау үшін"] },
+            { id: 232, q: "Май сапасын бақылаудың негізгі мақсаты қандай?", opts: ["Өнімнің қауіпсіздігі мен нормативтік талаптарға сәйкестігін қамтамасыз ету", "Өнім сапасын төмендету", "Майды толық жою", "Қалдықты көбейту"] },
+            { id: 233, q: "Майдың органолептикалық көрсеткіштеріне не жатады?", opts: ["Дәмі, иісі, түсі және мөлдірлігі", "Тек ақуыз мөлшері", "Тек күлділік", "Тек қысым"] },
+            { id: 234, q: "Майдың мөлдірлігін бақылау не үшін қажет?", opts: ["Механикалық қоспалар мен тұнбаларды бағалау үшін", "Крахмал мөлшерін анықтау үшін", "Ақуызды анықтау үшін", "Температураны өлшеу үшін"] },
+            { id: 235, q: "Майдағы ылғал мен ұшқыш заттарды бақылаудың маңызы қандай?", opts: ["Сақтау тұрақтылығы мен өнім сапасына әсер ететіндіктен", "Тек түсін өзгерту үшін", "Крахмал түзу үшін", "Ақуызды көбейту үшін"] },
+            { id: 236, q: "Май өндірісіндегі зертханалық бақылау қашан жүргізіледі?", opts: ["Шикізатта, аралық өнімдерде және дайын өнімде", "Тек дайын өнімде ғана", "Тек шикізатта ғана", "Ешқашан жүргізілмейді"] },
+            { id: 237, q: "Стандарттау не үшін қажет?", opts: ["Өнім сапасы мен қауіпсіздігіне қойылатын талаптарды белгілеу үшін", "Өнім сапасын төмендету үшін", "Қалдықтарды көбейту үшін", "Майды жою үшін"] },
+            { id: 238, q: "Сертификаттаудың негізгі мақсаты қандай?", opts: ["Өнімнің белгіленген талаптарға сәйкестігін растау", "Өнімді міндетті түрде арзандату", "Қалдықтарды көбейту", "Тек қаптаманы өзгерту"] },
+            { id: 239, q: "Тағамдық майдың қауіпсіздігіне не әсер етуі мүмкін?", opts: ["Химиялық, микробиологиялық және физикалық қауіптер", "Тек түсі", "Тек иісі", "Тек көлемі"] },
+            { id: 240, q: "Май өндірісінде санитарлық талаптарды сақтаудың мақсаты қандай?", opts: ["Өнімнің микробиологиялық қауіпсіздігін қамтамасыз ету", "Майды тотықтыру", "Крахмал өндіру", "Өнімнің ластануын арттыру"] },
+            { id: 241, q: "Өндірістік жабдықтарды санитарлық өңдеудің мақсаты қандай?", opts: ["Ластануды және микроорганизмдердің таралуын болдырмау", "Майды жою", "Қалдықтарды көбейту", "Жабдықты қыздыру"] },
+            { id: 242, q: "CIP жүйесі дегеніміз не?", opts: ["Жабдықты орнынан бөлшектемей жуу және санитарлық өңдеу жүйесі", "Майды престеу аппараты", "Дәнді ұнтақтау жүйесі", "Крахмал өндіру жүйесі"] },
+            { id: 243, q: "Май өндірісінде автоматты бақылаудың басты артықшылығы қандай?", opts: ["Процесс параметрлерін тұрақты бақылау және жедел түзету", "Адам еңбегін толық жою", "Өнім сапасын төмендету", "Қалдықтарды көбейту"] },
+            { id: 244, q: "Технологиялық процестің оңтайлы режимін анықтаудың мақсаты қандай?", opts: ["Жоғары өнім шығымы мен сапаны минималды шығынмен қамтамасыз ету", "Энергия шығынын көбейту", "Өнімді жою", "Қалдықты арттыру"] },
+            { id: 245, q: "Май алу процесін модельдеудің мақсаты қандай?", opts: ["Процестің параметрлерін талдау және оңтайландыру", "Өнімді міндетті түрде жою", "Қалдықтарды көбейту", "Құжаттарды жою"] },
+            { id: 246, q: "Сандық технологияларды май өндірісіне енгізу қандай мүмкіндік береді?", opts: ["Процестерді автоматты бақылау, деректерді талдау және тиімділікті арттыру", "Технологиялық процесті тоқтату", "Қалдықтарды көбейту", "Өнім сапасын төмендету"] },
+            { id: 247, q: "Предиктивті техникалық қызмет көрсетудің мақсаты қандай?", opts: ["Жабдық ақауын алдын ала анықтап, жоспарлы қызмет көрсету", "Жабдықты тек апаттан кейін жөндеу", "Жабдықты пайдаланбау", "Өнім сапасын төмендету"] },
+            { id: 248, q: "Өндірістік деректерді талдау не үшін қажет?", opts: ["Технологиялық процестің тиімділігін бағалап, оңтайландыру үшін", "Деректерді жою үшін", "Қалдықтарды көбейту үшін", "Өнімді міндетті түрде азайту үшін"] },
+            { id: 249, q: "Астықты қайта өңдеудің арнайы технологияларының жалпы нәтижесі қандай болуы тиіс?", opts: ["Құнды өнімдердің шығымын арттыру, сапаны жақсарту және қалдықтарды азайту", "Қалдықтарды көбейту", "Шикізатты тиімсіз пайдалану", "Өнім сапасын төмендету"] },
+            { id: 250, q: "Астықты қайта өңдеудің арнайы технологиялары мен май алу тәсілдерінің негізгі мақсаты қандай?", opts: ["Шикізатты кешенді пайдаланып, қауіпсіз әрі сапалы өнімдердің максималды мөлшерін алу", "Тек қалдықтарды көбейту", "Шикізатты толық жою", "Тек суды пайдалану"] }
+        ];
+
+        // Барлық 250 бірегей сұрақты біріктіреміз (құжаттағы 1-ден 250-ге дейінгі барлық бірегей сұрақтар 100% қамтылған!)
+        const ALL_QUESTIONS = [...RAW_QUESTIONS, ...EXTRA_UNIQUE_QUESTIONS];
+
+        // 50 сұрақтан тұратын 5 бөлім конфигурациясы
+        const SECTIONS = [
+            { id: 'sec1', title: '1-Бөлім (1–50 сұрақ)', desc: 'Астықты терең өңдеу, ферменттер, престеу және экстракция негіздері', start: 0, end: 50, color: 'amber' },
+            { id: 'sec2', title: '2-Бөлім (51–100 сұрақ)', desc: 'Майды рафинадтау, дезодорация, сақтау және технологиялық процестер', start: 50, end: 100, color: 'emerald' },
+            { id: 'sec3', title: '3-Бөлім (101–150 сұрақ)', desc: 'Май қышқылдары, гидролиз, крахмал және ақуыз өнімдерін алу', start: 100, end: 150, color: 'sky' },
+            { id: 'sec4', title: '4-Бөлім (151–200 сұрақ)', desc: 'Биотехнология, ректификация, аспирация, PLC және HACCP жүйелері', start: 150, end: 200, color: 'indigo' },
+            { id: 'sec5', title: '5-Бөлім (201–250 сұрақ)', desc: 'Экономика, экология, арнайы май технологиялары және сапаны бақылау', start: 200, end: 250, color: 'purple' }
+        ];
+
+        // ============================================================================
+        // 2. ҚОСЫМША КҮЙІ (STATE) ЖӘНЕ LOCALSTORAGE
+        // ============================================================================
+        const STORAGE_KEY = 'agrotech_quiz_state_v1';
+        let appStats = {
+            testsTaken: 0,
+            totalCorrect: 0,
+            totalAnswered: 0,
+            sectionBest: {}, // { sec1: 48, ... }
+            mistakes: [] // [questionId, ...]
+        };
+
+        let quizMode = 'practice'; // 'practice' | 'exam'
+        let soundEnabled = true;
+
+        // Ағымдағы тест күйі
+        let currentQuiz = {
+            type: null, // 'sec1', 'random50', 'marathon200', 'mistakes'
+            title: '',
+            questions: [], // Араластырылған жауаптары бар сұрақтар массиві
+            currentIndex: 0,
+            answers: {}, // { qIndex: selectedOptionIndex }
+            bookmarks: {}, // { qIndex: true }
+            eliminated: {}, // { qIndex: [optIdx1, optIdx2] }
+            fiftyFiftyLeft: 3,
+            secondsElapsed: 0,
+            timeLimitSeconds: 0, // Емтихан режимі үшін
+            timerInterval: null,
+            isPaused: false
+        };
+
+        let modalConfirmCallback = null;
+
+        // ============================================================================
+        // 3. ДЫБЫСТЫҚ ЭФФЕКТІЛЕР (TONE.JS)
+        // ============================================================================
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.1 }
+                }).toDestination();
+
+                if (type === 'correct') {
+                    synth.triggerAttackRelease('C5', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 80);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('A3', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('F3', '8n'), 100);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease('G4', '32n');
+                } else if (type === 'finish') {
+                    synth.triggerAttackRelease('C5', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 100);
+                    setTimeout(() => synth.triggerAttackRelease('G5', '8n'), 200);
+                }
+            } catch (e) {
+                // Аудио контекст қатесін елемеу
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+        }
+
+        // ============================================================================
+        // 4. БАСТАПҚЫ ЖҮКТЕУ ЖӘНЕ СТАТИСТИКАНЫ БАСҚАРУ
+        // ============================================================================
+        window.onload = function () {
+            loadStats();
+            updateHomeUI();
+            setupKeyboardShortcuts();
+            // База бетіндегі жалпы сұрақ санын жаңарту
+            document.querySelector('#databaseView h2').textContent = `Барлық ${ALL_QUESTIONS.length} сұрақ және дұрыс жауаптар базасы`;
+            document.querySelector('header button span').textContent = `${ALL_QUESTIONS.length} Сұрақ базасы`;
+            document.querySelector('#homeView .text-2xl.font-extrabold.text-slate-900.mt-1').innerHTML = `${ALL_QUESTIONS.length} <span class="text-xs font-medium text-emerald-600">бірегей</span>`;
+        };
+
+        function loadStats() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appStats = { ...appStats, ...parsed };
+                }
+            } catch (e) {
+                console.error('Сақталған деректерді оқу қатесі:', e);
+            }
+        }
+
+        function saveStats() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appStats));
+            } catch (e) {
+                console.error('Деректерді сақтау қатесі:', e);
+            }
+        }
+
+        function resetAllStats() {
+            showModal(
+                'Прогресті тазарту',
+                'Барлық өткен тест нәтижелері мен қателер тізімін өшіруді растайсыз ба?',
+                () => {
+                    appStats = { testsTaken: 0, totalCorrect: 0, totalAnswered: 0, sectionBest: {}, mistakes: [] };
+                    saveStats();
+                    updateHomeUI();
+                }
+            );
+        }
+
+        function setMode(mode) {
+            quizMode = mode;
+            playSound('click');
+            const pBtn = document.getElementById('modePracticeBtn');
+            const eBtn = document.getElementById('modeExamBtn');
+
+            if (mode === 'practice') {
+                pBtn.className = 'px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow-sm bg-white text-emerald-700 border border-emerald-200';
+                eBtn.className = 'px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition text-slate-600 hover:text-slate-900';
+            } else {
+                eBtn.className = 'px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow-sm bg-white text-amber-700 border border-amber-200';
+                pBtn.className = 'px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition text-slate-600 hover:text-slate-900';
+            }
+        }
+
+        function updateHomeUI() {
+            document.getElementById('statTestsTaken').textContent = appStats.testsTaken;
+            const avg = appStats.totalAnswered > 0 ? Math.round((appStats.totalCorrect / appStats.totalAnswered) * 100) : 0;
+            document.getElementById('statAvgScore').textContent = `${avg}%`;
+
+            const mCount = appStats.mistakes.length;
+            document.getElementById('statMistakesCount').textContent = mCount;
+            document.getElementById('cardMistakesCount').textContent = mCount;
+
+            document.getElementById('startMistakesBtn').disabled = mCount === 0;
+            document.getElementById('cardMistakesBtn').disabled = mCount === 0;
+
+            // 5 бөлім карточкаларын салу
+            const grid = document.getElementById('sectionsGrid');
+            grid.innerHTML = '';
+
+            SECTIONS.forEach((sec, idx) => {
+                const totalInSec = sec.end - sec.start;
+                const best = appStats.sectionBest[sec.id] || 0;
+                const percent = Math.round((best / totalInSec) * 100);
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-3xl p-6 border border-slate-200/80 hover:border-amber-400 transition flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-xl bg-amber-100/80 text-amber-900 font-extrabold text-xs">
+                                Нұсқа #${idx + 1} • ${totalInSec} сұрақ
+                            </span>
+                            <span class="text-xs font-bold ${percent >= 80 ? 'text-emerald-600' : 'text-slate-500'}">
+                                Рекорд: ${best}/${totalInSec} (${percent}%)
+                            </span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-amber-700 transition">${sec.title}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${sec.desc}</p>
+                    </div>
+
+                    <div class="mt-5">
+                        <div class="w-full bg-slate-100 rounded-full h-2 mb-4 overflow-hidden">
+                            <div class="bg-gradient-to-r from-amber-500 to-emerald-500 h-2 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                        <button onclick="startQuiz('${sec.id}')" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+                            <span>Тестілеуді бастау</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================================
+        // 5. ТЕСТТІ БАСТАУ ЖӘНЕ НҰСҚАЛАРДЫ АРАЛАСТЫРУ (SHUFFLE)
+        // ============================================================================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareQuestionObj(rawQ) {
+            // 0-ші элемент әрқашан дұрыс жауап
+            const correctText = rawQ.opts[0];
+            const shuffledOpts = shuffleArray(rawQ.opts);
+            const correctIndex = shuffledOpts.indexOf(correctText);
+            return {
+                id: rawQ.id,
+                q: rawQ.q,
+                options: shuffledOpts,
+                correctIndex: correctIndex,
+                correctText: correctText
+            };
+        }
+
+        function startQuiz(type) {
+            playSound('click');
+            let selectedRaw = [];
+            let title = '';
+
+            if (type.startsWith('sec')) {
+                const sec = SECTIONS.find(s => s.id === type);
+                selectedRaw = ALL_QUESTIONS.slice(sec.start, sec.end);
+                title = sec.title;
+            } else if (type === 'random50') {
+                selectedRaw = shuffleArray(ALL_QUESTIONS).slice(0, 50);
+                title = 'Кездейсоқ 50 сұрақ (Микс)';
+            } else if (type === 'marathon200') {
+                selectedRaw = [...ALL_QUESTIONS];
+                title = `Толық Марафон (${ALL_QUESTIONS.length} сұрақ)`;
+            } else if (type === 'mistakes') {
+                selectedRaw = ALL_QUESTIONS.filter(q => appStats.mistakes.includes(q.id));
+                if (selectedRaw.length === 0) return;
+                title = `Қатемен жұмыс (${selectedRaw.length} сұрақ)`;
+            }
+
+            // Әр сұрақтың жауап нұсқаларын міндетті түрде кездейсоқ араластырамыз
+            const preparedQuestions = selectedRaw.map(prepareQuestionObj);
+
+            // Емтихан режимінде әр сұраққа 45 секундтан беріледі (мысалы 50 сұраққа 37.5 мин)
+            const timeLimit = quizMode === 'exam' ? preparedQuestions.length * 45 : 0;
+
+            clearInterval(currentQuiz.timerInterval);
+            currentQuiz = {
+                type: type,
+                title: title,
+                questions: preparedQuestions,
+                currentIndex: 0,
+                answers: {},
+                bookmarks: {},
+                eliminated: {},
+                fiftyFiftyLeft: preparedQuestions.length > 100 ? 6 : 3,
+                secondsElapsed: 0,
+                timeLimitSeconds: timeLimit,
+                timerInterval: null,
+                isPaused: false
+            };
+
+            switchView('quizView');
+            document.getElementById('homeNavBtn').classList.remove('hidden');
+            document.getElementById('quizBadge').textContent = title;
+            document.getElementById('quizModeIndicator').textContent = quizMode === 'practice' ? 'Жаттығу режимі' : 'Емтихан режимі';
+            document.getElementById('quizModeIndicator').className = quizMode === 'practice'
+                ? 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs'
+                : 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs';
+
+            document.getElementById('pauseOverlay').classList.add('hidden');
+            document.getElementById('pauseTimerBtn').textContent = 'Пауза';
+
+            updateFiftyFiftyUI();
+            renderNavigator();
+            renderCurrentQuestion();
+            startTimer();
+        }
+
+        function startMistakesQuiz() {
+            startQuiz('mistakes');
+        }
+
+        function retryCurrentQuiz() {
+            if (currentQuiz.type) {
+                startQuiz(currentQuiz.type);
+            }
+        }
+
+        // ============================================================================
+        // 6. ТАЙМЕР ЛОГИКАСЫ
+        // ============================================================================
+        function startTimer() {
+            updateTimerDisplay();
+            currentQuiz.timerInterval = setInterval(() => {
+                if (currentQuiz.isPaused) return;
+                currentQuiz.secondsElapsed++;
+
+                if (quizMode === 'exam' && currentQuiz.timeLimitSeconds > 0) {
+                    const remaining = currentQuiz.timeLimitSeconds - currentQuiz.secondsElapsed;
+                    if (remaining <= 0) {
+                        clearInterval(currentQuiz.timerInterval);
+                        finishQuiz();
+                        return;
+                    }
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            let displaySec = currentQuiz.secondsElapsed;
+            if (quizMode === 'exam' && currentQuiz.timeLimitSeconds > 0) {
+                displaySec = Math.max(0, currentQuiz.timeLimitSeconds - currentQuiz.secondsElapsed);
+            }
+            const mins = Math.floor(displaySec / 60).toString().padStart(2, '0');
+            const secs = (displaySec % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+        }
+
+        function togglePause() {
+            currentQuiz.isPaused = !currentQuiz.isPaused;
+            const overlay = document.getElementById('pauseOverlay');
+            const btn = document.getElementById('pauseTimerBtn');
+            if (currentQuiz.isPaused) {
+                overlay.classList.remove('hidden');
+                btn.textContent = 'Жалғастыру';
+            } else {
+                overlay.classList.add('hidden');
+                btn.textContent = 'Пауза';
+            }
+        }
+
+        // ============================================================================
+        // 7. СҰРАҚТЫ КӨРСЕТУ ЖӘНЕ ИНТЕРАКТИВТІ ӘРЕКЕТТЕР
+        // ============================================================================
+        function renderCurrentQuestion() {
+            const idx = currentQuiz.currentIndex;
+            const total = currentQuiz.questions.length;
+            const qObj = currentQuiz.questions[idx];
+            const userAns = currentQuiz.answers[idx];
+            const isAnswered = userAns !== undefined;
+            const eliminatedList = currentQuiz.eliminated[idx] || [];
+
+            document.getElementById('currentQNumber').textContent = idx + 1;
+            document.getElementById('totalQNumber').textContent = total;
+            document.getElementById('originalQIdBadge').textContent = `База №${qObj.id}`;
+            document.getElementById('questionText').textContent = qObj.q;
+
+            // Прогресс жолағы
+            const answeredCount = Object.keys(currentQuiz.answers).length;
+            const progressPct = Math.round((answeredCount / total) * 100);
+            document.getElementById('quizProgressBar').style.width = `${Math.max(2, progressPct)}%`;
+            document.getElementById('answeredCounterText').textContent = `${answeredCount} / ${total}`;
+
+            // Bookmark күйі
+            const isBookmarked = !!currentQuiz.bookmarks[idx];
+            const bmBtn = document.getElementById('bookmarkBtn');
+            const bmIcon = document.getElementById('bookmarkIcon');
+            const bmText = document.getElementById('bookmarkText');
+            if (isBookmarked) {
+                bmBtn.className = 'px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 transition';
+                bmIcon.setAttribute('fill', 'currentColor');
+                bmText.textContent = 'Белгіленген';
+            } else {
+                bmBtn.className = 'px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 text-slate-600 text-xs font-bold flex items-center gap-1.5 transition';
+                bmIcon.setAttribute('fill', 'none');
+                bmText.textContent = 'Кейінге қалдыру';
+            }
+
+            // 4 жауап нұсқасын генерациялау
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            qObj.options.forEach((optText, optIdx) => {
+                const isEliminated = eliminatedList.includes(optIdx);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let baseClass = 'option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center justify-between gap-3 font-medium text-sm sm:text-base ';
+                let badgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ';
+                let statusIcon = '';
+
+                if (isEliminated && !isAnswered) {
+                    baseClass += 'bg-slate-50 border-slate-100 text-slate-300 line-through opacity-50 cursor-not-allowed';
+                    badgeClass += 'bg-slate-100 text-slate-300';
+                    btn.disabled = true;
+                } else if (!isAnswered) {
+                    baseClass += 'bg-white border-slate-200 hover:border-amber-400 text-slate-800 cursor-pointer';
+                    badgeClass += 'bg-slate-100 text-slate-700';
+                } else {
+                    // Жауап берілген жағдай
+                    if (quizMode === 'practice') {
+                        btn.disabled = true; // Жаттығу режимінде жауап өзгертілмейді
+                        if (optIdx === qObj.correctIndex) {
+                            baseClass += 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                            badgeClass += 'bg-emerald-600 text-white';
+                            statusIcon = `<svg class="w-6 h-6 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+                        } else if (optIdx === userAns) {
+                            baseClass += 'bg-rose-50 border-rose-500 text-rose-950';
+                            badgeClass += 'bg-rose-600 text-white';
+                            statusIcon = `<svg class="w-6 h-6 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+                        } else {
+                            baseClass += 'bg-white/60 border-slate-100 text-slate-400';
+                            badgeClass += 'bg-slate-100 text-slate-400';
+                        }
+                    } else {
+                        // Емтихан режимінде таңдалған нұсқаны ғана ерекшелейміз және өзгертуге рұқсат береміз
+                        if (optIdx === userAns) {
+                            baseClass += 'bg-amber-50 border-amber-500 text-amber-950 font-semibold shadow-sm';
+                            badgeClass += 'bg-amber-500 text-white';
+                        } else {
+                            baseClass += 'bg-white border-slate-200 hover:border-amber-300 text-slate-800';
+                            badgeClass += 'bg-slate-100 text-slate-700';
+                        }
+                    }
+                }
+
+                btn.className = baseClass;
+                btn.onclick = () => selectOption(optIdx);
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="${badgeClass}">${letters[optIdx]}</span>
+                        <span>${optText}</span>
+                    </div>
+                    ${statusIcon}
+                `;
+                container.appendChild(btn);
+            });
+
+            // Жаттығу режиміндегі жедел кері байланыс қорабы
+            const fbBox = document.getElementById('instantFeedbackBox');
+            if (quizMode === 'practice' && isAnswered) {
+                fbBox.classList.remove('hidden');
+                if (userAns === qObj.correctIndex) {
+                    fbBox.className = 'mt-5 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 text-emerald-900 text-sm font-semibold flex items-center gap-3';
+                    fbBox.innerHTML = `
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">✓</span>
+                        <div>Тамаша! Жауабыңыз толықтай дұрыс.</div>
+                    `;
+                } else {
+                    fbBox.className = 'mt-5 p-4 rounded-2xl border border-rose-200 bg-rose-50/90 text-rose-900 text-sm font-semibold flex items-center gap-3';
+                    fbBox.innerHTML = `
+                        <span class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0">!</span>
+                        <div>Қате жауап. Дұрыс жауап: <span class="underline font-bold text-emerald-800">${qObj.correctText}</span></div>
+                    `;
+                }
+            } else {
+                fbBox.classList.add('hidden');
+            }
+
+            // Навигация батырмалары
+            document.getElementById('prevQBtn').disabled = idx === 0;
+            const nextText = document.getElementById('nextQBtnText');
+            if (idx === total - 1) {
+                nextText.textContent = 'Аяқтау';
+            } else {
+                nextText.textContent = 'Келесі';
+            }
+
+            // 50/50 батырмасын жаңарту
+            updateFiftyFiftyUI();
+            updateNavigatorHighlight();
+        }
+
+        function selectOption(optIdx) {
+            const idx = currentQuiz.currentIndex;
+            const qObj = currentQuiz.questions[idx];
+
+            if (quizMode === 'practice' && currentQuiz.answers[idx] !== undefined) {
+                return;
+            }
+
+            currentQuiz.answers[idx] = optIdx;
+
+            if (quizMode === 'practice') {
+                if (optIdx === qObj.correctIndex) {
+                    playSound('correct');
+                } else {
+                    playSound('wrong');
+                }
+            } else {
+                playSound('click');
+            }
+
+            renderCurrentQuestion();
+            renderNavigator();
+        }
+
+        function useFiftyFifty() {
+            const idx = currentQuiz.currentIndex;
+            if (currentQuiz.fiftyFiftyLeft <= 0) return;
+            if (currentQuiz.answers[idx] !== undefined) return;
+            if (currentQuiz.eliminated[idx]) return; // Бұл сұрақта қолданылған
+
+            const qObj = currentQuiz.questions[idx];
+            const wrongIndices = [0, 1, 2, 3].filter(i => i !== qObj.correctIndex);
+            const toEliminate = shuffleArray(wrongIndices).slice(0, 2);
+
+            currentQuiz.eliminated[idx] = toEliminate;
+            currentQuiz.fiftyFiftyLeft--;
+            playSound('click');
+
+            renderCurrentQuestion();
+        }
+
+        function updateFiftyFiftyUI() {
+            const idx = currentQuiz.currentIndex;
+            const btn = document.getElementById('fiftyFiftyBtn');
+            const countEl = document.getElementById('fiftyFiftyCount');
+            countEl.textContent = currentQuiz.fiftyFiftyLeft;
+
+            const isDisabled = currentQuiz.fiftyFiftyLeft <= 0 ||
+                               currentQuiz.answers[idx] !== undefined ||
+                               !!currentQuiz.eliminated[idx];
+            btn.disabled = isDisabled;
+            btn.classList.toggle('opacity-40', isDisabled);
+            btn.classList.toggle('cursor-not-allowed', isDisabled);
+        }
+
+        function toggleBookmark() {
+            const idx = currentQuiz.currentIndex;
+            if (currentQuiz.bookmarks[idx]) {
+                delete currentQuiz.bookmarks[idx];
+            } else {
+                currentQuiz.bookmarks[idx] = true;
+            }
+            playSound('click');
+            renderCurrentQuestion();
+            renderNavigator();
+        }
+
+        function prevQuestion() {
+            if (currentQuiz.currentIndex > 0) {
+                currentQuiz.currentIndex--;
+                playSound('click');
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuiz.currentIndex < currentQuiz.questions.length - 1) {
+                currentQuiz.currentIndex++;
+                playSound('click');
+                renderCurrentQuestion();
+            } else {
+                openFinishModal();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentQuiz.currentIndex = idx;
+            playSound('click');
+            renderCurrentQuestion();
+        }
+
+        // ============================================================================
+        // 8. СҰРАҚТАР НАВИГАТОРЫ
+        // ============================================================================
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            grid.innerHTML = '';
+
+            currentQuiz.questions.forEach((qObj, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-cell-${idx}`;
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+
+                const userAns = currentQuiz.answers[idx];
+                const isBookmarked = !!currentQuiz.bookmarks[idx];
+
+                let cls = 'h-9 rounded-xl font-bold text-xs flex items-center justify-center transition border ';
+                if (userAns !== undefined) {
+                    if (quizMode === 'practice') {
+                        if (userAns === qObj.correctIndex) {
+                            cls += 'bg-emerald-500 text-white border-emerald-600';
+                        } else {
+                            cls += 'bg-rose-500 text-white border-rose-600';
+                        }
+                    } else {
+                        cls += 'bg-emerald-600 text-white border-emerald-700';
+                    }
+                } else if (isBookmarked) {
+                    cls += 'bg-amber-300 text-amber-950 border-amber-400';
+                } else {
+                    cls += 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200';
+                }
+
+                btn.className = cls;
+                grid.appendChild(btn);
+            });
+            updateNavigatorHighlight();
+        }
+
+        function updateNavigatorHighlight() {
+            currentQuiz.questions.forEach((_, idx) => {
+                const cell = document.getElementById(`nav-cell-${idx}`);
+                if (!cell) return;
+                if (idx === currentQuiz.currentIndex) {
+                    cell.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-105');
+                } else {
+                    cell.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900', 'scale-105');
+                }
+            });
+        }
+
+        // ============================================================================
+        // 9. ТЕСТІНІ АЯҚТАУ ЖӘНЕ НӘТИЖЕЛЕРДІ ЕСЕПТЕУ
+        // ============================================================================
+        function openFinishModal() {
+            const total = currentQuiz.questions.length;
+            const answered = Object.keys(currentQuiz.answers).length;
+            const unanswered = total - answered;
+
+            const msg = unanswered > 0
+                ? `Сіз ${total} сұрақтың ${answered}-не жауап бердіңіз (${unanswered} сұрақ бос қалды). Тестіні аяқтауды растайсыз ба?`
+                : `Барлық ${total} сұраққа жауап берілді! Нәтижені көру үшін аяқтауды растаңыз.`;
+
+            showModal('Тестіні аяқтау', msg, finishQuiz);
+        }
+
+        function finishQuiz() {
+            clearInterval(currentQuiz.timerInterval);
+            playSound('finish');
+
+            const total = currentQuiz.questions.length;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            const mistakesSet = new Set(appStats.mistakes);
+
+            currentQuiz.questions.forEach((qObj, idx) => {
+                const userAns = currentQuiz.answers[idx];
+                if (userAns === qObj.correctIndex) {
+                    correctCount++;
+                    // Егер бұрын қателер тізімінде болса, енді дұрыс жауап бергендіктен өшіреміз
+                    mistakesSet.delete(qObj.id);
+                } else {
+                    wrongCount++;
+                    mistakesSet.add(qObj.id);
+                }
+            });
+
+            // Статистиканы жаңарту
+            appStats.testsTaken++;
+            appStats.totalCorrect += correctCount;
+            appStats.totalAnswered += total;
+            appStats.mistakes = Array.from(mistakesSet);
+
+            if (currentQuiz.type && currentQuiz.type.startsWith('sec')) {
+                const prevBest = appStats.sectionBest[currentQuiz.type] || 0;
+                if (correctCount > prevBest) {
+                    appStats.sectionBest[currentQuiz.type] = correctCount;
+                }
+            }
+            saveStats();
+
+            // Нәтижелер бетін толтыру
+            const pct = Math.round((correctCount / total) * 100);
+            document.getElementById('resultSubtitle').textContent = currentQuiz.title;
+            document.getElementById('resCorrectCount').textContent = `${correctCount} / ${total}`;
+            document.getElementById('resPercentage').textContent = `${pct}%`;
+            document.getElementById('resWrongCount').textContent = wrongCount;
+
+            const mins = Math.floor(currentQuiz.secondsElapsed / 60).toString().padStart(2, '0');
+            const secs = (currentQuiz.secondsElapsed % 60).toString().padStart(2, '0');
+            document.getElementById('resTimeTaken').textContent = `${mins}:${secs}`;
+
+            const gradeBadge = document.getElementById('resultGradeBadge');
+            if (pct >= 90) {
+                gradeBadge.textContent = '🏆 Өте жақсы (Үздік нәтиже)!';
+                gradeBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-emerald-100 text-emerald-800';
+            } else if (pct >= 75) {
+                gradeBadge.textContent = '🌟 Жақсы нәтиже!';
+                gradeBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-amber-100 text-amber-800';
+            } else if (pct >= 50) {
+                gradeBadge.textContent = '👍 Қанағаттанарлық';
+                gradeBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-sky-100 text-sky-800';
+            } else {
+                gradeBadge.textContent = '📚 Қосымша дайындық қажет';
+                gradeBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-rose-100 text-rose-800';
+            }
+
+            const retryMistakesBtn = document.getElementById('retryMistakesFromResultBtn');
+            retryMistakesBtn.classList.toggle('hidden', appStats.mistakes.length === 0);
+
+            switchView('resultsView');
+            renderReviewList('all');
+        }
+
+        function renderReviewList(filter) {
+            // Сүзгі батырмаларының стилі
+            document.getElementById('filterAllReviewBtn').className = filter === 'all'
+                ? 'px-3.5 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs transition'
+                : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition';
+            document.getElementById('filterWrongReviewBtn').className = filter === 'wrong'
+                ? 'px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs transition'
+                : 'px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs transition';
+            document.getElementById('filterCorrectReviewBtn').className = filter === 'correct'
+                ? 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs transition'
+                : 'px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs transition';
+
+            const container = document.getElementById('reviewListContainer');
+            container.innerHTML = '';
+
+            let shown = 0;
+            currentQuiz.questions.forEach((qObj, idx) => {
+                const userAns = currentQuiz.answers[idx];
+                const isCorrect = userAns === qObj.correctIndex;
+
+                if (filter === 'wrong' && isCorrect) return;
+                if (filter === 'correct' && !isCorrect) return;
+                shown++;
+
+                const userText = userAns !== undefined ? qObj.options[userAns] : 'Жауап берілмеген';
+
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            #${idx + 1} (База №${qObj.id}) • ${isCorrect ? 'Дұрыс' : 'Қате'}
+                        </span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-3">${qObj.q}</h4>
+                    <div class="space-y-1.5 text-xs sm:text-sm">
+                        <div class="${isCorrect ? 'text-emerald-800 font-semibold' : 'text-rose-700 font-semibold'}">
+                            Сіздің жауабыңыз: <span>${userText}</span>
+                        </div>
+                        ${!isCorrect ? `<div class="text-emerald-800 font-bold">Дұрыс жауап: <span>${qObj.correctText}</span></div>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (shown === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm font-medium">Бұл сүзгі бойынша сұрақтар табылмады.</div>`;
+            }
+        }
+
+        // ============================================================================
+        // 10. БАРЛЫҚ СҰРАҚТАР БАЗАСЫН ҚАРАУ ЖӘНЕ ІЗДЕУ
+        // ============================================================================
+        function openDatabaseView() {
+            playSound('click');
+            switchView('databaseView');
+            document.getElementById('homeNavBtn').classList.remove('hidden');
+            filterDatabase();
+        }
+
+        function filterDatabase() {
+            const query = document.getElementById('dbSearchInput').value.trim().toLowerCase();
+            const secFilter = document.getElementById('dbSectionFilter').value;
+
+            let list = ALL_QUESTIONS;
+            if (secFilter !== 'all') {
+                const secIdx = parseInt(secFilter, 10) - 1;
+                const sec = SECTIONS[secIdx];
+                if (sec) {
+                    list = ALL_QUESTIONS.slice(sec.start, sec.end);
+                }
+            }
+
+            if (query) {
+                list = list.filter(item =>
+                    item.q.toLowerCase().includes(query) ||
+                    item.opts.some(o => o.toLowerCase().includes(query))
+                );
+            }
+
+            document.getElementById('dbCountIndicator').textContent = `Табылғаны: ${list.length} сұрақ`;
+
+            const container = document.getElementById('databaseListContainer');
+            container.innerHTML = '';
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-amber-300 transition';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold text-xs">Сұрақ №${item.id}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-3">${item.q}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold flex items-center gap-2">
+                            <span class="text-emerald-600">✓</span> ${item.opts[0]}
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-500">
+                            • ${item.opts[1]}
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-500">
+                            • ${item.opts[2]}
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-500">
+                            • ${item.opts[3]}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ============================================================================
+        // 11. КӨРІНІСТЕРДІ АУЫСТЫРУ, МОДАЛЬ ЖӘНЕ ПЕРНЕТАҚТА БАСҚАРУЫ
+        // ============================================================================
+        function switchView(viewId) {
+            ['homeView', 'quizView', 'resultsView', 'databaseView'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== viewId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function confirmExitToHome() {
+            const isQuizVisible = !document.getElementById('quizView').classList.contains('hidden');
+            if (isQuizVisible) {
+                showModal(
+                    'Тестіні тоқтату',
+                    'Басты бетке оралсаңыз, ағымдағы тест прогресі сақталмайды. Шығуды растайсыз ба?',
+                    goHome
+                );
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            clearInterval(currentQuiz.timerInterval);
+            switchView('homeView');
+            document.getElementById('homeNavBtn').classList.add('hidden');
+            updateHomeUI();
+        }
+
+        function showModal(title, message, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            modalConfirmCallback = onConfirm;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+            modalConfirmCallback = null;
+        }
+
+        document.getElementById('modalConfirmBtn').onclick = function () {
+            if (modalConfirmCallback) {
+                const cb = modalConfirmCallback;
+                closeModal();
+                cb();
+            } else {
+                closeModal();
+            }
+        };
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                const isQuizActive = !document.getElementById('quizView').classList.contains('hidden');
+                const isModalOpen = !document.getElementById('customModal').classList.contains('hidden');
+                if (!isQuizActive || isModalOpen || currentQuiz.isPaused) return;
+
+                if (['1', '2', '3', '4'].includes(e.key)) {
+                    const optIdx = parseInt(e.key, 10) - 1;
+                    const eliminated = currentQuiz.eliminated[currentQuiz.currentIndex] || [];
+                    if (!eliminated.includes(optIdx)) {
+                        selectOption(optIdx);
+                    }
+                } else if (e.key === 'ArrowRight') {
+                    nextQuestion();
+                } else if (e.key === 'ArrowLeft') {
+                    prevQuestion();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+```
